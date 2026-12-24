@@ -1,69 +1,58 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-	<title>Team Pass Network | Olamilekan E</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="../assets/css/main.css" />
-	<link rel="stylesheet" href="../assets/css/project.css" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Team Pass Network | Olamilekan Elegbede</title>
+	<meta name="description" content="A visual representation of passing connections between players in a match — showing how a team links up on the ball, which players act as key connectors, a" />
+	<meta property="og:title" content="Team Pass Network" />
+	<meta property="og:description" content="A visual representation of passing connections between players in a match — showing how a team links up on the ball, which players act as key connectors, a" />
+	<meta property="og:type" content="article" />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23614839'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3eee4'%3EOla%3C/text%3E%3C/svg%3E" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="../assets/css/site.css" />
+	<link rel="stylesheet" href="../assets/css/case-study.css" />
+	<script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme-v2") || "light");</script>
 </head>
-<body class="is-preload">
-	<script>document.body.setAttribute("data-theme", localStorage.getItem("theme") || "dark");</script>
-	<div id="wrapper"><div id="main"><div class="inner">
-
-		<nav class="project-nav">
-			<a href="../index.html#personal" class="back-link"><span class="back-arrow">&#8592;</span> Back to Portfolio</a>
-			<span class="project-nav-logo"><strong style="color:var(--accent-color)">OE</strong></span>
-			<button id="theme-toggle" title="Toggle light/dark mode" onclick="toggleTheme()">
-				<svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-				<svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-			</button>
-		</nav>
-		<script>
-			function toggleTheme() {
-				const isDark = document.body.getAttribute("data-theme") === "dark";
-				document.body.setAttribute("data-theme", isDark ? "light" : "dark");
-				localStorage.setItem("theme", isDark ? "light" : "dark");
-				document.getElementById("theme-icon-moon").style.display = isDark ? "none" : "block";
-				document.getElementById("theme-icon-sun").style.display = isDark ? "block" : "none";
-			}
-			(function() {
-				if ((localStorage.getItem("theme") || "dark") === "light") {
-					document.getElementById("theme-icon-moon").style.display = "none";
-					document.getElementById("theme-icon-sun").style.display = "block";
-				}
-			})();
-		</script>
-
-		<header class="project-header">
-			<div class="project-meta">
-				<span class="project-category">Sports Analytics &nbsp;·&nbsp; Network Visualisation</span>
-				<span class="project-date">2024</span>
-			</div>
-			<h1 class="project-title">Team Pass Network</h1>
-			<p class="project-subtitle">A visual representation of passing connections between players in a match — showing how a team links up on the ball, which players act as key connectors, and how possession flows through the lineup.</p>
-			<div class="project-tags">
-				<span class="tag">Python</span>
-				<span class="tag">Tableau</span>
-				<span class="tag">Statsbomb API</span>
-				<span class="tag">Network Analysis</span>
-				<span class="tag">Football Analytics</span>
-			</div>
-			<div class="project-actions">
-				<a href="https://public.tableau.com/app/profile/lekanelegbede/viz/AFCONFinalPassNetwork/PassNetwork" target="_blank" class="button primary">Dashboard</a>
-				<a href="https://github.com/Lekan-E/Sport-Projects/tree/main/AFCON%20Pass%20Network" target="_blank" class="button">GitHub</a>
-			</div>
-		</header>
-
-		<div class="project-hero">
-			<img src="../images/sports/homepassmap.png" alt="Team Pass Network" />
+<body>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="wordmark" href="../index.html" aria-label="Home">Ola</a>
+			<nav class="nav" aria-label="Main">
+				<a href="../index.html#projects">All projects</a>
+				<a href="../index.html#contact">Contact</a>
+				<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+					<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+					<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+				</button>
+			</nav>
 		</div>
+	</header>
 
-		<div class="project-body">
+	<main>
+		<article>
+			<div class="case">
+				<header class="case-head">
+					<p class="eyebrow">Sports Analytics · Network Visualization · 2024</p>
+					<h1>Team Pass Network</h1>
+					<p class="lede">A visual representation of passing connections between players in a match — showing how a team links up on the ball, which players act as key connectors, and how possession flows through the lineup.</p>
+					<ul class="chips"><li>Python</li><li>Tableau</li><li>Statsbomb API</li><li>Network Analysis</li><li>Football Analytics</li></ul>
+					<div class="actions">
+						<a class="btn btn--solid" href="https://public.tableau.com/app/profile/lekanelegbede/viz/AFCONFinalPassNetwork/PassNetwork" target="_blank" rel="noopener">Dashboard</a>
+					<a class="btn" href="https://github.com/Lekan-E/Sport-Projects/tree/main/AFCON%20Pass%20Network" target="_blank" rel="noopener">GitHub</a>
+					</div>
+					<dl class="facts"><div><dt>Data</dt><dd>Statsbomb event data, AFCON Final</dd></div><div><dt>Method</dt><dd>Weighted adjacency matrix of successful passes, thresholded</dd></div><div><dt>Tools</dt><dd>Python, mplsoccer, Tableau</dd></div><div><dt>Output</dt><dd>Pitch network plot and interactive Tableau version</dd></div></dl>
+				</header>
+			</div>
 
-			<section class="project-section">
+			<figure class="case-wide case-hero"><img src="../images/sports/homepassmap.png" alt="Team Pass Network" /></figure>
+
+			<div class="case">
+				<section class="project-section">
 				<h2>Overview</h2>
-				<p>A pass network maps how a team's players connect with each other during a match. Each player is a node positioned at their average location on the pitch, and each edge between nodes represents the volume of passes exchanged between two players. The result is a structural picture of how a team's possession game is organised.</p>
+				<p>A pass network maps how a team's players connect with each other during a match. Each player is a node positioned at their average location on the pitch, and each edge between nodes represents the volume of passes exchanged between two players. The result is a structural picture of how a team's possession game is organized.</p>
 				<p>Built for the AFCON Final, this project uses Statsbomb event data to compute all successful pass connections and render them as a weighted network overlay on a football pitch.</p>
 			</section>
 
@@ -90,7 +79,7 @@
 						<span class="step-num">02</span>
 						<div>
 							<h3>Network Construction</h3>
-							<p>Pass counts between each player pair are aggregated into a weighted adjacency matrix. Only connections above a minimum threshold are visualised to reduce noise.</p>
+							<p>Pass counts between each player pair are aggregated into a weighted adjacency matrix. Only connections above a minimum threshold are visualized to reduce noise.</p>
 						</div>
 					</div>
 					<div class="tech-step">
@@ -103,16 +92,22 @@
 				</div>
 			</section>
 
-			<section class="project-cta">
+				<section class="project-cta">
 				<h2>Explore the Project</h2>
 				<p>View the interactive dashboard or browse the code on GitHub.</p>
-				<div class="project-actions">
-					<a href="https://public.tableau.com/app/profile/lekanelegbede/viz/AFCONFinalPassNetwork/PassNetwork" target="_blank" class="button primary">Dashboard</a>
-					<a href="https://github.com/Lekan-E/Sport-Projects/tree/main/AFCON%20Pass%20Network" target="_blank" class="button">GitHub</a>
+				<div class="actions">
+					<a class="btn btn--solid" href="https://public.tableau.com/app/profile/lekanelegbede/viz/AFCONFinalPassNetwork/PassNetwork" target="_blank" rel="noopener">Dashboard</a>
+					<a class="btn" href="https://github.com/Lekan-E/Sport-Projects/tree/main/AFCON%20Pass%20Network" target="_blank" rel="noopener">GitHub</a>
 				</div>
 			</section>
+			<nav class="next" aria-label="Next project"><a class="link" href="../index.html#projects">← All projects</a><a class="link" href="player-pass-map.html">Next: Player Pass Map →</a></nav>
+			</div>
+		</article>
+	</main>
 
-		</div>
-	</div></div></div>
+	<footer class="site-footer">
+		<div class="wrap"><span>© 2026 Olamilekan Elegbede</span><a class="link" href="../index.html">Back to portfolio</a></div>
+	</footer>
+	<script src="../assets/js/site.js"></script>
 </body>
 </html>

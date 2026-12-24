@@ -1,90 +1,79 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-	<title>Ottawa Auto Theft Analysis | Olamilekan E</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="../assets/css/main.css" />
-	<link rel="stylesheet" href="../assets/css/project.css" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Ottawa Auto Theft Analysis 2018 – 2023 | Olamilekan Elegbede</title>
+	<meta name="description" content="Car theft rates in Ottawa rose by about 124% over five years. This report analyzes 7,826 vehicle thefts — uncovering temporal patterns, high-risk neighbourhood" />
+	<meta property="og:title" content="Ottawa Auto Theft Analysis 2018 – 2023" />
+	<meta property="og:description" content="Car theft rates in Ottawa rose by about 124% over five years. This report analyzes 7,826 vehicle thefts — uncovering temporal patterns, high-risk neighbourhood" />
+	<meta property="og:type" content="article" />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23614839'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3eee4'%3EOla%3C/text%3E%3C/svg%3E" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="../assets/css/site.css" />
+	<link rel="stylesheet" href="../assets/css/case-study.css" />
+	<script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme-v2") || "light");</script>
 </head>
-<body class="is-preload">
-	<script>document.body.setAttribute("data-theme", localStorage.getItem("theme") || "dark");</script>
-	<div id="wrapper"><div id="main"><div class="inner">
-
-		<nav class="project-nav">
-			<a href="../index.html#projects" class="back-link"><span class="back-arrow">&#8592;</span> Back to Portfolio</a>
-			<span class="project-nav-logo"><strong style="color:var(--accent-color)">OE</strong></span>
-			<button id="theme-toggle" title="Toggle light/dark mode" onclick="toggleTheme()">
-				<svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-				<svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-			</button>
-		</nav>
-		<script>
-			function toggleTheme() {
-				const isDark = document.body.getAttribute("data-theme") === "dark";
-				document.body.setAttribute("data-theme", isDark ? "light" : "dark");
-				localStorage.setItem("theme", isDark ? "light" : "dark");
-				document.getElementById("theme-icon-moon").style.display = isDark ? "none" : "block";
-				document.getElementById("theme-icon-sun").style.display = isDark ? "block" : "none";
-			}
-			(function() {
-				if ((localStorage.getItem("theme") || "dark") === "light") {
-					document.getElementById("theme-icon-moon").style.display = "none";
-					document.getElementById("theme-icon-sun").style.display = "block";
-				}
-			})();
-		</script>
-
-		<header class="project-header">
-			<div class="project-meta">
-				<span class="project-category">Crime Analysis &nbsp;·&nbsp; Geospatial</span>
-				<span class="project-date">2024</span>
-			</div>
-			<h1 class="project-title">Ottawa Auto Theft Analysis 2018 – 2023</h1>
-			<p class="project-subtitle">Car theft rates in Ottawa rose by 124.4% over five years. This report analyses 7,826 vehicle thefts — uncovering temporal patterns, high-risk neighbourhoods, recovery rates, and the most targeted vehicle manufacturers.</p>
-			<div class="project-tags">
-				<span class="tag">Python</span>
-				<span class="tag">SQL</span>
-				<span class="tag">Geospatial</span>
-				<span class="tag">Crime Analysis</span>
-				<span class="tag">Ottawa Police Service</span>
-			</div>
-			<div class="project-actions">
-				<a href="https://github.com/Lekan-E/City-of-Ottawa-Projects/blob/main/Auto%20Theft%20Analysis/Auto%20Theft%20Report.pdf" target="_blank" class="button primary">Read Report</a>
-				<a href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Auto%20Theft%20Analysis" target="_blank" class="button">GitHub</a>
-			</div>
-		</header>
-
-		<div class="project-hero">
-			<img src="../images/projects/autotheft/map.png" alt="Ottawa Auto Theft Geographical Map" />
+<body>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="wordmark" href="../index.html" aria-label="Home">Ola</a>
+			<nav class="nav" aria-label="Main">
+				<a href="../index.html#projects">All projects</a>
+				<a href="../index.html#contact">Contact</a>
+				<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+					<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+					<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+				</button>
+			</nav>
 		</div>
+	</header>
 
-		<div class="project-body">
+	<main>
+		<article>
+			<div class="case">
+				<header class="case-head">
+					<p class="eyebrow">Crime Analysis · Geospatial · 2024</p>
+					<h1>Ottawa Auto Theft Analysis 2018 – 2023</h1>
+					<p class="lede">Car theft rates in Ottawa rose by about 124% over five years. This report analyzes 7,826 vehicle thefts — uncovering temporal patterns, high-risk neighbourhoods, recovery rates, and the most targeted vehicle manufacturers.</p>
+					<ul class="chips"><li>Python</li><li>SQL</li><li>Geospatial</li><li>Crime Analysis</li><li>Ottawa Police Service</li></ul>
+					<div class="actions">
+						<a class="btn btn--solid" href="https://github.com/Lekan-E/City-of-Ottawa-Projects/blob/main/Auto%20Theft%20Analysis/Auto%20Theft%20Report.pdf" target="_blank" rel="noopener">Report</a>
+					<a class="btn" href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Auto%20Theft%20Analysis" target="_blank" rel="noopener">GitHub</a>
+					</div>
+					<dl class="facts"><div><dt>Data</dt><dd>7,826 vehicle thefts in Ottawa, 2018 to 2023</dd></div><div><dt>Source</dt><dd>Ottawa Police Service</dd></div><div><dt>Tools</dt><dd>Python, SQL</dd></div><div><dt>Output</dt><dd>Trend report (Medium) and GitHub code</dd></div></dl>
+				</header>
+			</div>
 
-			<section class="project-section">
+			<figure class="case-wide case-hero"><img src="../images/projects/autotheft/map.png" alt="Ottawa Auto Theft Geographical Map" /></figure>
+
+			<div class="case">
+				<section class="project-section">
 				<h2>Executive Summary</h2>
 				<p>In Ottawa, an average of four vehicles are stolen every day. After the historically high auto theft trends in 2022, the data in this report illustrates the National Auto Theft Crisis. Auto theft data represents vehicle styles such as cars, SUVs, trucks, motorcycles, vans, trailers, ATVs, snowmobiles, and motor homes.</p>
-				<p>In 2023, the Ottawa Police Service reported over 1,994 stolen vehicles, amounting to approximately <strong>$26.6 million in loss value</strong>, with a recovery rate of 57%. Barrhaven and Orleans neighbourhoods remain hotspots for auto thefts across the city, with the highest number of auto thefts and the lowest recovery rates.</p>
+				<p>In 2023, the Ottawa Police Service reported 1,994 stolen vehicles, amounting to approximately <strong>$26.6 million in loss value</strong>, with a recovery rate of 55.7%. Barrhaven and Orleans neighbourhoods remain hotspots for auto thefts across the city, with the highest number of auto thefts and the lowest recovery rates.</p>
 				<p>The top priorities to make a meaningful impact on the auto theft crisis in Ottawa are:</p>
 				<ul class="insights-list">
 					<li>Preventing vehicles from being stolen in the first place through effective anti-theft measures by manufacturers.</li>
 					<li>Placing a strong emphasis on information sharing and data-driven partnerships.</li>
 				</ul>
-				<p>By understanding why auto theft trends are happening, organisations and decision-makers dedicated to preventing auto theft can effectively collaborate to create solutions. This report aims to provide key stakeholders with the information and insights to support a collective and collaborative approach to ending auto theft in Ottawa.</p>
+				<p>By understanding why auto theft trends are happening, organizations and decision-makers dedicated to preventing auto theft can effectively collaborate to create solutions. This report aims to provide key stakeholders with the information and insights to support a collective and collaborative approach to ending auto theft in Ottawa.</p>
 			</section>
 
 			<section class="project-section">
 				<h2>Temporal Analysis</h2>
-				<p>Auto theft in Ottawa has shown fluctuating trends over the years, with a slight decline in 2023 following a record-high year in 2022. Despite this, theft rates have surged dramatically since 2018, emphasising the need for targeted prevention strategies based on peak times and daily patterns.</p>
+				<p>Auto theft in Ottawa has shown fluctuating trends over the years, with a slight decline in 2023 following a record-high year in 2022. Despite this, theft rates have surged dramatically since 2018, emphasizing the need for targeted prevention strategies based on peak times and daily patterns.</p>
 
 				<div class="project-image-row project-image-centered">
 					<img src="../images/projects/autotheft/No. Thefts by Year.png" alt="Number of Thefts by Year" />
 				</div>
 
 				<ul class="insights-list">
-					<li>Following a historically high year in 2022 with 2,033 recorded thefts, auto theft in Ottawa experienced a slight year-over-year (YoY) decrease of <strong>–2.1%</strong> in 2023. However, overall trends show a significant increase of <strong>+123.8%</strong> in thefts between 2018–2023.</li>
+					<li>Following a historically high year in 2022 with 2,033 recorded thefts, auto theft in Ottawa experienced a slight year-over-year (YoY) decrease of <strong>–1.9%</strong> in 2023. However, overall trends show a significant increase of about <strong>124%</strong> in thefts between 2018–2023.</li>
 					<li>Thefts showed a continuous upward trend throughout the year, with rates peaking in October and November at about 5 thefts per day. While there was a noticeable dip in monthly rates at the start of the year, the data does not indicate strong seasonality.</li>
-					<li>Weekends accounted for <strong>26.3%</strong> of thefts, suggesting that thefts are more likely to occur on weekdays, possibly due to less vigilance during regular work or commute times.</li>
+					<li>Weekends accounted for <strong>26.3%</strong> of thefts, below the 28.6% an even spread across the week would give, so thefts skew slightly toward weekdays, possibly due to less vigilance during regular work or commute times.</li>
 					<li>Over <strong>58%</strong> of thefts occur in the evenings and nighttime hours (8 PM – 3 AM), with a significant 40% during the evenings — highlighting the significance of implementing additional home surveillance features during these high-risk periods to deter thefts.</li>
 				</ul>
 			</section>
@@ -118,7 +107,7 @@
 
 				<ul class="insights-list">
 					<li><strong>Toyota</strong> vehicles accounted for <strong>21.8%</strong> of auto thefts, with the 2018, 2019, 2021 and 2022 Highlander SUV models being the most targeted — primarily attributed to their demand in international markets and weaker security features.</li>
-					<li>The majority of vehicle thefts (<strong>52.9%</strong>) in Ottawa involved vehicles made in 2017 or newer ($76.7 million in loss value), as organised crime rings focus on stealing new and luxury vehicles for maximum profit through overseas sales.</li>
+					<li>The majority of vehicle thefts (<strong>52.9%</strong>) in Ottawa involved vehicles made in 2017 or newer ($76.7 million in loss value), as organized crime rings focus on stealing new and luxury vehicles for maximum profit through overseas sales.</li>
 					<li>This is further illustrated by the recovery rate of <strong>50.9%</strong> for newer models, suggesting many are being exported overseas through the Ports for resale.</li>
 					<li><strong>Automobiles</strong> (sedans, coupes, and hatchbacks) were the most stolen vehicle type, accounting for <strong>58.7%</strong> of thefts.</li>
 					<li>Other frequently stolen brands include Honda, Ford, Jeep, and Lexus, collectively representing a loss value of <strong>$36.6 million</strong>.</li>
@@ -135,7 +124,7 @@
 
 				<ul class="insights-list">
 					<li><strong>Hyundai</strong> vehicles had the highest recovery rate (<strong>83.1%</strong>) among cars with at least 200 reported thefts — likely indicating lower demand on the black market, with an average stolen value of approximately $3,131. This suggests these cars were primarily stolen to commit other crimes rather than for resale.</li>
-					<li><strong>Lexus</strong> vehicles had the lowest recovery rate (<strong>40.2%</strong>) among cars with at least 200 reported thefts, with only 179 recovered from 483 stolen. The average value of these stolen vehicles was approximately $13,170 — suggesting most were exported overseas by organised criminal groups.</li>
+					<li><strong>Lexus</strong> vehicles had the lowest recovery rate (<strong>37.1%</strong>) among cars with at least 200 reported thefts, with only 179 recovered from 483 stolen. The average value of these stolen vehicles was approximately $13,170 — suggesting most were exported overseas by organized criminal groups.</li>
 					<li>Vehicles manufactured in 2017 or newer had a significantly lower recovery rate (<strong>51.4%</strong>) compared to those manufactured before 2017 (<strong>71.9%</strong>), for models with at least 100 reported thefts.</li>
 					<li>The disparity in recovery rates could stem from theft techniques, resale demand, and tracking capabilities. Toyota and Lexus, despite being popular targets, have notably lower recovery rates — underscoring the need for enhanced security measures for these brands.</li>
 				</ul>
@@ -157,16 +146,22 @@
 				</div>
 			</section>
 
-			<section class="project-cta">
+				<section class="project-cta">
 				<h2>Explore the Project</h2>
 				<p>Read the full trend report on Medium or explore the code and data on GitHub.</p>
-				<div class="project-actions">
-					<a href="https://github.com/Lekan-E/City-of-Ottawa-Projects/blob/main/Auto%20Theft%20Analysis/Auto%20Theft%20Report.pdf" target="_blank" class="button primary">Read Report</a>
-					<a href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Auto%20Theft%20Analysis" target="_blank" class="button">GitHub</a>
+				<div class="actions">
+					<a class="btn btn--solid" href="https://github.com/Lekan-E/City-of-Ottawa-Projects/blob/main/Auto%20Theft%20Analysis/Auto%20Theft%20Report.pdf" target="_blank" rel="noopener">Report</a>
+					<a class="btn" href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Auto%20Theft%20Analysis" target="_blank" rel="noopener">GitHub</a>
 				</div>
 			</section>
+			<nav class="next" aria-label="Next project"><a class="link" href="../index.html#projects">← All projects</a><a class="link" href="ottawa-bike-theft.html">Next: Ottawa: Bike Theft Analysis →</a></nav>
+			</div>
+		</article>
+	</main>
 
-		</div>
-	</div></div></div>
+	<footer class="site-footer">
+		<div class="wrap"><span>© 2026 Olamilekan Elegbede</span><a class="link" href="../index.html">Back to portfolio</a></div>
+	</footer>
+	<script src="../assets/js/site.js"></script>
 </body>
 </html>

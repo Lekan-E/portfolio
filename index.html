@@ -1,679 +1,326 @@
-<!DOCTYPE HTML>
-
-<html>
-	<head>
-		<title>Olamilekan E | Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="is-preload">
-
-		<!--Back to top button-->
-		<button id="backToTop" title="Go to top">Top</button>
-
-		<script>
-			// Get the button
-			const backToTopButton = document.getElementById("backToTop");
-		  
-			// Show the button when the user scrolls down 20px from the top
-			window.onscroll = function () {
-			  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-				backToTopButton.style.display = "block";
-			  } else {
-				backToTopButton.style.display = "none";
-			  }
-			};
-		  
-			// Scroll back to the top when the button is clicked
-			backToTopButton.onclick = function () {
-			  window.scrollTo({ top: 0, behavior: 'smooth' });
-			};
-		  </script>
-
-		  <script>
-			  document.body.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
-			</script>
-
-		<!-- Wrapper -->
-			<div id="wrapper">
-
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-
-							<!-- Header -->
-									<header id="header">
-										<div class="logo-group">
-											<a class="logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><strong style="color: var(--accent-color); font-size: 1.4em; letter-spacing: 0.05em;">OE</strong></a> | <a href="mailto:lekanelegbede414@gmail.com" class="header-email"><i class="icon solid fa-envelope" style="margin-right:0.3em;"></i>lekanelegbede414@gmail.com</a></a>
-											<ul class="header-social">
-												<li><a href="https://www.linkedin.com/in/lekanelegbede/" target="_blank" class="icon brands fa-linkedin-in"><span class="label">Linkedin</span></a></li>
-												<li><a href="https://github.com/Lekan-E" target="_blank" class="icon brands fa-github"><span class="label">Github</span></a></li>
-												<li><a href="https://public.tableau.com/app/profile/lekanelegbede/vizzes" target="_blank" style="border-bottom:0; display:inline-flex; align-items:center;" title="Tableau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:1em; height:1em; fill:var(--text-color);"><path d="M11.004 2.924V.573H12.996v2.35h2.35v1.994h-2.35v2.35h-1.992v-2.35H8.656V3.497h2.348zm6.632 6.632V7.162h1.99v2.394h2.374v1.992H19.626v2.374h-1.99v-2.374H15.26V9.556h2.376zm-12.7 1.052v-2.35H6.93v2.35h2.35v1.992H6.93v2.35H4.936v-2.35H2.587V10.61h2.349zm6.334 6.614v-2.35h1.99v2.35h2.352v1.992h-2.352v2.352h-1.99v-2.352H8.92v-1.992h2.35z"/></svg><span class="label">Tableau</span></a></li>
-											</ul>
-										</div>
-										<div class="header-right">
-										<nav class="header-nav">
-											<ul>
-												<li><a href="#banner">About</a></li>
-												<li><a href="#experience">Experience</a></li>
-												<li><a href="#skills">Skills</a></li>
-												<li><a href="#certifications">Education</a></li>
-												<li><a href="#projects">Projects</a></li>
-												<li><a href="#personal">Personal</a></li>
-												<li><a href="#creative">Designs</a></li>
-											</ul>
-										</nav>
-										<button id="theme-toggle" title="Toggle light/dark mode" onclick="toggleTheme()">
-											<svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-											<svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-										</button>
-									</div>
-									</header>
-
-									<script>
-										function toggleTheme() {
-											const isDark = document.body.getAttribute("data-theme") === "dark";
-											document.body.setAttribute("data-theme", isDark ? "light" : "dark");
-											localStorage.setItem("theme", isDark ? "light" : "dark");
-											document.getElementById("theme-icon-moon").style.display = isDark ? "none" : "block";
-											document.getElementById("theme-icon-sun").style.display = isDark ? "block" : "none";
-										}
-										// Restore saved preference
-										(function() {
-											const saved = localStorage.getItem("theme");
-											if (saved) {
-												document.body.setAttribute("data-theme", saved);
-												if (saved === "light") {
-													document.getElementById("theme-icon-moon").style.display = "none";
-													document.getElementById("theme-icon-sun").style.display = "block";
-												}
-											}
-										})();
-									</script>
-
-						<!-- Banner -->
-							<section id="banner">
-									<div class="content">
-										<header>
-											<h1>About Me
-											</h1>
-											<p> Data Analyst | Business Intelligence</p>
-										</header>
-										<p>I'm a data-driven analyst passionate about using data to solve real complex business problems. My work spans across analytics, machine learning, interactive visualizations, and building autonomous data pipelines that drive smarter, faster decisions.
-											</p>
-										<p>
-											My experience across multiple industries has sharpened my ability to combine my technical skills with business needs, making me adaptable and quick to pick up new tools and workflows wherever the problem takes me.
-										</p>
-										<p>
-											Outside of work, I'm usually designing social media graphics or editing videos for my local sports teams.
-										</p>
-										<!-- <P>
-											As a Data Analyst, I am eager to leverage my unique skill set and experience to contribute to data-driven projects and help organizations make informed decisions.
-											Explore some of my  <a class="logo" href="stakeholder.html"><strong>stakeholder projects</strong></a> , and let’s connect to transform data into actionable insights, and unlock the power of data together!
-										</P> -->
-										<ul class="actions">
-											<li><a href ='https://lekan-e.github.io/portfolio/assets/pdf/Olamilekan_Elegbede_Resume.pdf' target="_blank" class="button big primary">View Resume</a></li>
-											<!-- <li><a href="stakeholder.html" class="button big primary">Projects</a></li> -->
-											<li><a href="https://www.linkedin.com/in/lekanelegbede/" class="button big outline">Contact Me</a></li>
-										</ul>
-										
-									</div>
-									<span class="image object">
-										<img src="images/IMG_3433.jpg" alt="" />
-									</span>
-								</section>
-
-							<!-- Experience -->
-							<section id="experience">
-								<header class="main">
-									<h1>Experience</h1>
-								</header>
-
-								<div class="timeline">
-
-									<div class="timeline-item">
-										<div class="timeline-dot"></div>
-										<span class="timeline-date">June 2025 &ndash; January 2026</span>
-										<div class="timeline-card">
-											<h3>Digital Marketing Analyst</h3>
-											<p class="experience-company">Accenture Canada (Meta) &mdash; Ottawa, Canada</p>
-											<p>Managed and optimized performance marketing campaigns for 250+ advertisers at Meta, leveraging data analytics, A/B testing, 
-												and BI reporting to drive measurable growth in ad spend and return on investment.</p>
-										</div>
-									</div>
-
-									<div class="timeline-item">
-										<div class="timeline-dot"></div>
-										<span class="timeline-date">Apr. 2023 &ndash; Oct. 2025</span>
-										<div class="timeline-card">
-											<h3>Social Media Coordinator</h3>
-											<p class="experience-company">Ottawa Carleton Soccer League &mdash; Ottawa, Canada</p>
-											<p>Drove audience growth and campaign performance for a sports league by combining content creation, paid social advertising, 
-												and data analytics to deliver a 400% subscriber increase and 20% year-over-year registration growth.</p>
-										</div>
-									</div>
-
-									<div class="timeline-item">
-										<div class="timeline-dot"></div>
-										<span class="timeline-date">Oct. 2022 &ndash; Nov. 2023</span>
-										<div class="timeline-card">
-											<h3>Customer Service Specialist</h3>
-											<p class="experience-company">Best Buy Canada &mdash; Ottawa, Canada</p>
-											<p>Delivered measurable impact in a customer-facing retail role through fraud prevention, process improvement, and data-driven service strategies that reduced return losses, 
-												and boosted customer satisfaction scores.</p>
-										</div>
-									</div>
-
-								</div>
-							</section>
-
-							<!-- Skills & Tools -->
-							<section id="skills">
-								<header class="main">
-									<h1>Skills &amp; Tools</h1>
-								</header>
-
-								<div class="skills-grid">
-
-									<div class="skill-category">
-										<h3>Technical Knowledge</h3>
-										<ul class="skill-list">
-											<li>Python</li>
-											<li>SQL</li>
-											<li>HTML / CSS</li>
-											<li>Excel</li>
-											<li>CRM</li>
-											<li>Database Administration</li>
-											<li>Cloud (AWS)</li>
-										</ul>
-									</div>
-
-									<div class="skill-category">
-										<h3>Tools</h3>
-										<ul class="skill-list">
-											<li>Tableau</li>
-											<li>Power BI</li>
-											<li>Looker Studio</li>
-											<li>Microsoft Fabric</li>
-											<li>PowerPoint</li>
-											<li>Jupyter Notebook</li>
-											<li>Meta Ads Manager</li>
-											<li>Salesforce</li>
-										</ul>
-									</div>
-
-									<div class="skill-category">
-										<h3>Databases</h3>
-										<ul class="skill-list">
-											<li>MySQL</li>
-											<li>Microsoft SQL</li>
-											<li>PostgreSQL</li>
-										</ul>
-									</div>
-
-									<div class="skill-category">
-										<h3>ML Platforms &amp; Libraries</h3>
-										<ul class="skill-list">
-											<li>TensorFlow</li>
-											<li>Scikit-learn</li>
-											<li>NumPy</li>
-											<li>Pandas</li>
-											<li>Matplotlib</li>
-											<li>Scipy</li>
-											<li>Classification &amp; Regression (Linear, Logistic, KNN, SVM, Decision Tree)</li>
-											<li>Clustering (K-means, DBSCAN)</li>
-											<li>Feature Selection</li>
-											<li>Outlier Detection</li>
-										</ul>
-									</div>
-
-									<div class="skill-category">
-										<h3>Methodologies</h3>
-										<ul class="skill-list">
-											<li>A/B Testing</li>
-											<li>RFM Segmentation</li>
-											<li>Exploratory Data Analysis (EDA)</li>
-											<li>Data Visualization</li>
-											<li>End-to-End ML Pipelines</li>
-										</ul>
-									</div>
-
-									<div class="skill-category">
-										<h3>Interpersonal Skills</h3>
-										<ul class="skill-list">
-											<li>Public Speaking</li>
-											<li>Stakeholder Communication</li>
-											<li>Teamwork</li>
-											<li>Critical Thinking</li>
-											<li>Problem Solving</li>
-											<li>Customer-Focused Mindset</li>
-											<li>Time Management</li>
-										</ul>
-									</div>
-
-								</div>
-							</section>
-
-							<!-- Section -->
-
-							<section id="certifications">
-								<header class="main">
-									<h1>Education & Certifications</h1>
-									
-									<p></p>
-								</header>
-
-							<div class="posts">
-
-								<article>
-									<a target="_blank" class="image"><img src="images/data/algoquin.jpg" alt="" /></a>
-									<h3>Business Intelligence Systems Infrastructure</h3>
-									<span class="project-tools">January 2026 - Present</span>
-									<p>Algonquin College, Ottawa, Canada</p>
-										
-									<!-- <ul class="actions">
-										<li><a href="https://lekan-e.github.io/portfolio/assets/universitydiploma.pdf" target="_blank" class="button primary">Diploma</a></li>
-									</ul> -->
-								</article>
-
-								<article>
-									<a href="https://lekan-e.github.io/portfolio/assets/pdf/universitydiploma.pdf" target="_blank" class="image"><img src="images/data/Carleton.png" alt="" /></a>
-									<h3>BEng in Communications Engineering</h3>
-									<span class="project-tools">June 2023</span>
-									<p>Carleton University, Ottawa, Canada</p>
-										
-									<ul class="actions">
-										<li><a href="https://lekan-e.github.io/portfolio/assets/pdf/universitydiploma.pdf" target="_blank" class="button primary">Diploma</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="https://www.credly.com/badges/c0f51808-e28b-4d3e-9eb4-21ce3b876edd/public_url" target="_blank" class="image"><img src="images/data/desktopspecialist.png" alt="" /></a>
-									<h3>Tableau Desktop Specialist</h3>
-									<span class="project-tools">2024</span>
-									<p>Earned the Tableau Desktop Specialist title by demonstraing my foundational knowledge of Tableau Desktop and data analytics to solve problems.</p>
-										
-									<ul class="actions">
-										<li><a href="https://www.credly.com/badges/c0f51808-e28b-4d3e-9eb4-21ce3b876edd/public_url" target="_blank" class="button primary">Verification</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="https://www.udemy.com/certificate/UC-0cd98a95-e2cd-4240-b967-a9f0577ecade/?utm_campaign=email&utm_medium=email&utm_source=sendgrid.com" target="_blank" class="image"><img src="images/Certification AML.jpg" alt="" /></a>
-									<h3>Anti-Money Laundering Concepts</h3>
-									<span class="project-tools">2025</span>
-									<p>Learned AML concepts such as Stages of ML, KYC, Customer Due Diligence, Sanctions, Politically Exposed Persons, Terrorist Financing and STRs filling.</p>
-										
-									<ul class="actions">
-										<li><a href="https://www.udemy.com/certificate/UC-0cd98a95-e2cd-4240-b967-a9f0577ecade/?utm_campaign=email&utm_medium=email&utm_source=sendgrid.com" target="_blank" class="button primary">Verification</a></li>
-									</ul>
-								</article>
-
-							</section>
-
-							<section id="projects">
-								<header class="main section-header-row">
-									<div>
-										<h1>Projects <a href="https://github.com/Lekan-E" target="_blank" class="icon brands fa-github" style="font-size:0.55em; vertical-align:middle; color:var(--text-color); border-bottom:0;"><span class="label">Github</span></a> <a href="https://public.tableau.com/app/profile/lekanelegbede/vizzes" target="_blank" style="border-bottom:0; vertical-align:middle; display:inline-flex; align-items:center;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:0.55em; height:0.55em; fill:var(--text-color);"><path d="M11.004 2.924V.573H12.996v2.35h2.35v1.994h-2.35v2.35h-1.992v-2.35H8.656V3.497h2.348zm6.632 6.632V7.162h1.99v2.394h2.374v1.992H19.626v2.374h-1.99v-2.374H15.26V9.556h2.376zm-12.7 1.052v-2.35H6.93v2.35h2.35v1.992H6.93v2.35H4.936v-2.35H2.587V10.61h2.349zm6.334 6.614v-2.35h1.99v2.35h2.352v1.992h-2.352v2.352h-1.99v-2.352H8.92v-1.992h2.35z"/></svg></a></h1>
-										<p>Check out my professional projects</p>
-									</div>
-									<div class="scroll-arrows">
-										<button class="scroll-arrow" onclick="scrollCarousel('posts-projects', -1)">&#8592;</button>
-										<button class="scroll-arrow" onclick="scrollCarousel('posts-projects', 1)">&#8594;</button>
-									</div>
-								</header>
-
-							<div class="posts-scroll-wrapper">
-							<div class="posts scrollable" id="posts-projects">
-
-								<article>
-									<a href="projects/xgboost-price-prediction.html" class="image"><img src="images/data/bike-app.png" alt="" /></a>
-									<h3>Price Prediction Regression Algorithm using xGBoost</h3>
-									<span class="project-tools">Streamlit | ML | XGBoost | Maps API</span>
-									<p>In this project, I implemented a price estimation algorithm using an XGBoost model trained on a year's worth of historical data. 
-										The app provides users with accurate estimates for trip fares and ride durations based user inputs such as start and end locations, membership type, and desired bike type. 
-										Integrated OpenAI ChatGPT-4.0 model to generate detailed route descriptions based on start and end stations.
-										Explore the application below!</p>
-									<ul class="actions">
-										<li><a href="https://bikeshareapp.streamlit.app/" target="_blank" class="button primary">App</a></li>
-										<li><a href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" class="button primary">Report</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/ottawa-safety-clustering.html" class="image"><img src="images/projects/neighbourhoodcluster/map.png" alt="" /></a>
-									<h3>Mapping Ottawa Neighbourhoods into Six Distinct Safety Profiles</h3>
-									<span class="project-tools">Python | K-Means | Machine Learning</span>
-									<p>A K-Means analysis of 104 Ottawa neighbourhoods across 348,000 incidents (2018–2025), revealing a city split between quiet residential communities and a concentrated band of high-crime urban areas — with Centretown forming a statistical cluster of one.</p>
-									<ul class="actions">
-										<li><a href="https://ottawa-neighbourhood.onrender.com/" target="_blank" class="button primary">Web App</a></li>
-										<li><a href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Neigbourhood%20Clustering%20with%20ML" target="_blank" class="button primary">Github</a></li>
-										<li><a href="https://medium.com/@lekanelegbede414/mapping-ottawa-neighbourhoods-into-six-distinct-safety-profiles-233e5f0c4077" target="_blank" class="button primary">Report</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/canada-gas-prices.html" class="image"><img src="images/data/Gas Dashboard.png" alt="" /></a>
-									<h3>Canada: Gas Price Research Analysis from 1990 - 2024</h3>
-									<span class="project-tools">Python| Tableau | MySQL | Excel</span>
-									<P>This research project examines the changes in gas prices across Canada from 1990 to 2024, using monthly data from self-service filling stations 
-										provided by Statistics Canada. It focuses on price fluctuations across different provinces, uncovering insights on key metrics such as year-over-year changes, average costs, and seasonal price variations.</P>
-									<ul class="actions">
-										<li><a href="https://public.tableau.com/views/GasPriceDashboard_17278422265350/MainDashboard?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" class="button primary">Dashboard</a></li>
-										<li><a href="https://github.com/Lekan-E/Analysis-of-Canadian-Gas-Prices" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/ottawa-auto-theft.html" class="image"><img src="images/data/map.png" alt="" /></a>
-									<h3>Ottawa: Auto Theft Analysis</h3>
-									<span class="project-tools">SQL | Python</span>
-									<p>This project analysis over 7,000 car thefts recorded by the Ottawa Police Service (OPS) from 2018-2013, uncovering patterns in theft occurrences and analyze key trends, such as year-on-year changes,
-										recovery rates, financial loss amount, and geographical analysis to identify high-risk areas in Ottawa, providing insights and recommendations to stakeholders to improve security measures and recovery rates.  </p>
-									<ul class="actions">
-										<li><a href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Auto%20Theft%20Analysis" target="_blank" class="button primary">Github</a></li>
-										<li><a href="https://github.com/Lekan-E/City-of-Ottawa-Projects/blob/main/Auto%20Theft%20Analysis/Auto%20Theft%20Report.pdf" target="_blank" class="button primary">Report</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/ottawa-bike-theft.html" class="image"><img src="images/data/Overview.png" alt="" /></a>
-									<h3>Ottawa: Bike Thefts Analysis</h3>
-									<span class="project-tools">Tableau</span>
-									<p>An interactive dashboard visualizing bike theft patterns across Ottawa neighbourhoods, highlighting high-risk areas and seasonal trends.</p>
-									<ul class="actions">
-										<li><a href="https://public.tableau.com/app/profile/lekanelegbede/viz/BikeTheftOttawa/Overview" target="_blank" class="button primary">Dashboard</a></li>
-									</ul>
-								</article>
-
-
-								<article>
-									<a href="projects/marketing-customer-insights.html" class="image"><img src="images/data/marketingdash.png" alt="" /></a>
-									<h3>Marketing and Customer Insights Analysis</h3>
-									<span class="project-tools">Tableau | SQL</span>
-									<P>This project analyzes data for an e-commerce company specializing in the sale of popular electronic products to
-										uncover critical insights covering sales, marketing expenditures, customer insights, and product offerings across 310 products in 10 business lines,
-										that will enhance OxiN’s marketing strategies and provide data-driven recommendations</P>
-									<ul class="actions">
-										<li><a href="https://github.com/Lekan-E/Marketing-and-Sale-Analysis/blob/main/README.md" target="_blank" class="button primary">Github</a></li>
-										<li><a href="https://public.tableau.com/app/profile/lekanelegbede/viz/OnlineSalesandMarketing_17393277783220/ExecutiveSummary" target="_blank" class="button primary">Dashboard</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/sports-league-database.html" class="image"><img src="images/data/portfolio db image.jpg" alt="" /></a>
-									<h3>Database Design: A Sports League Booking and Automation System</h3>
-									<span class="project-tools">SQL</span>
-									<p>A comprehensive database to automate various processes for a sports league including creating new leagues, handling team signups, managing field rentals and payments, updating user records and processing cancellations.
-										Through this project, I aim to demonstrate my ability to handle end-to-end database development, including requirements gathering, table creation, data relationships, automation, and user privilege management.</p>
-									<ul class="actions">
-										<li><a href="https://github.com/Lekan-E/Sports-League-Booking-and-Registration-System" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/revenue-kpi-dashboard.html" class="image"><img src="images/data/Ride Dashboard.png" alt="" /></a>
-									<h3>An End-to-End Monthly Revenue KPI Dashboard</h3>
-									<span class="project-tools">Tableau</span>
-									<p>An end-to-end dashboard that tracks and provides stakeholders with detailed insights on company KPIs — revenue generated, total trips, and ride details such as duration, revenue, and start/end time station.</p>
-									<ul class="actions">
-										<li><a href="https://public.tableau.com/app/profile/lekanelegbede/viz/HRDailyRidesDashboard/RideDashboard" target="_blank" class="button primary">Dashboard</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/bikeshare-customer-insights.html" class="image"><img src="images/data/bike share.jpg" alt="" /></a>
-									<h3>Customer Insights Analysis for a Bike Company - Part 1</h3>
-									<span class="project-tools">Python | KMeans | Tableau</span>
-									<p>This project analyzes the annual sale data for a bike rental company, with over 5 million records to extract insights and provide actionable
-										recommendations to drive customer and revenue growth, optimize targeted marketing, maximize product performance and improve operational efficiency.</p>
-									<ul class="actions">
-										<li><a href="https://medium.com/@lekanelegbede414/analysis-to-boost-customer-acquisition-and-optimize-operations-3fbc2fef4bf7" target="_blank" class="button primary">Report</a></li>
-										<li><a href="https://github.com/Lekan-E/Analysis-for-a-Bike-Sharing-Company-to-Boost-Member-Conversion" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-
-								<article>
-									<a href="projects/sales-performance.html" class="image"><img src="images/data/sales performance.png" alt="" /></a>
-									<h3>Sales Performance Overview</h3>
-									<span class="project-tools">Python | SQL | Tableau</span>
-									<p>Analyzing product sales records for a retail company to identify sales trends and performance by product category and customer region.</p>
-									<ul class="actions">
-										<li><a href="https://public.tableau.com/app/profile/lekanelegbede/viz/MavinHRSalesOverview/Dashboard1" target="_blank" class="button primary">Dashboard</a></li>
-									</ul>
-								</article>
-
-								
-							</div><!-- end .posts.scrollable -->
-							</div><!-- end .posts-scroll-wrapper -->
-
-							</section>
-
-							<!-- Personal & Sports Projects -->
-
-							<section id="personal">
-								<header class="main section-header-row">
-									<div>
-										<h1>Personal Projects <a href="https://github.com/Lekan-E" target="_blank" class="icon brands fa-github" style="font-size:0.55em; vertical-align:middle; color:var(--text-color); border-bottom:0;"><span class="label">Github</span></a></h1>
-										<p>Checkout some of my Personal and Sports Projects</p>
-									</div>
-									<div class="scroll-arrows">
-										<button class="scroll-arrow" onclick="scrollCarousel('posts-personal', -1)">&#8592;</button>
-										<button class="scroll-arrow" onclick="scrollCarousel('posts-personal', 1)">&#8594;</button>
-									</div>
-								</header>
-
-							<div class="posts-scroll-wrapper">
-							<div class="posts scrollable" id="posts-personal">
-
-								<article>
-									<a href="projects/udemy-price-tracker.html" class="image"><img src="images/data/udemy_course.jpg" alt="" /></a>
-									<h3>Price Monitoring and Email Alert System for Udemy Courses</h3>
-									<span class="project-tools">Python | API | Process Automation</span>
-									<p>Web scraping to collect and monitor daily price trends of Udemy courses. Includes an email notification feature that alerts users when courses go on sale.</p>
-									<ul class="actions">
-										<li><a href="https://github.com/Lekan-E/Udemy-Course-Price-Tracker" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/bayer-leverkusen.html" class="image"><img src="images/data/leverkusen.jpg" alt="" /></a>
-									<h3>Analysis of Bayer Leverkusen 2023/24 Unbeaten Season</h3>
-									<span class="project-tools">Statsbomb API | Python | Tableau</span>
-									<p>An analysis of over 130,000 event data on Bayer Leverkusen's invincible season using Statsbomb API in Python and Tableau. After going an entire 34-game season unbeaten, I decided to obtain insights into how Bayer Leverkusen were able to achieve this.</p>
-									<ul class="actions">
-										<li><a href="https://drive.google.com/file/d/1bex78jMgEpmcLBdzJJhDpjfFvq2oyT-p/view?usp=sharing" target="_blank" class="button primary">Report</a></li>
-										<li><a href="https://github.com/Lekan-E/Analyzing-Bayer-Leverkusen-Unbeaten-Season" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/euros-2024-finals.html" class="image"><img src="images/sports/matchreport.png" alt="" /></a>
-									<h3>Mens EUROs 2024 Finals Report</h3>
-									<span class="project-tools">Statsbomb API | Python | Tableau</span>
-									<p>A comprehensive post-match tactical report for the UEFA Euro 2024 Final between Spain and England, covering match dynamics and player performances.</p>
-									<ul class="actions">
-										<li><a href="https://drive.google.com/file/d/1J2A8FqRaQfT-kiX4X8rQEu15248x4ucq/view?usp=sharing" target="_blank" class="button primary">Report</a></li>
-										<li><a href="https://github.com/Lekan-E/Automated-Post-Match-Analysis-Report" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/avg-player-position.html" class="image"><img src="images/sports/avgposition.png" alt="" /></a>
-									<h3>Average Team &amp; Player Position</h3>
-									<span class="project-tools">Python | Statsbomb API</span>
-									<p>Provides insights into team shape and structure, individual player roles, and defensive/offensive balance.</p>
-									<ul class="actions">
-										<li><a href="https://youtu.be/ZMftKxuL9T4?si=7GQTNx6GHCJFU-xt" target="_blank" class="button primary">YouTube</a></li>
-										<li><a href="https://github.com/Lekan-E/Sport-Projects" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/combined-shotmap.html" class="image"><img src="images/sports/goalmap.png" alt="" /></a>
-									<h3>Combined Game Shotmap</h3>
-									<span class="project-tools">Python | Tableau</span>
-									<p>A visual summary of total shots, shots on target, and goals scored by each team — offering insights into shooting accuracy and effectiveness.</p>
-									<ul class="actions">
-										<li><a href="https://youtu.be/TFodawhtVmk" target="_blank" class="button primary">YouTube</a></li>
-										<li><a href="https://github.com/Lekan-E/Sport-Projects/tree/main/Combined%20Game%20Shot%20Map" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/pass-network.html" class="image"><img src="images/sports/homepassmap.png" alt="" /></a>
-									<h3>Team Pass Network</h3>
-									<span class="project-tools">Python | Tableau</span>
-									<p>A visual representation of passes made between players in a match, showing how they connect with each other on the pitch.</p>
-									<ul class="actions">
-										<li><a href="https://github.com/Lekan-E/Sport-Projects/tree/main/AFCON%20Pass%20Network" target="_blank" class="button primary">Github</a></li>
-										<li><a href="https://public.tableau.com/app/profile/lekanelegbede/viz/AFCONFinalPassNetwork/PassNetwork" target="_blank" class="button primary">Dashboard</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/player-pass-map.html" class="image"><img src="images/sports/passmap.jpg" alt="" /></a>
-									<h3>Player Pass Map</h3>
-									<span class="project-tools">Python | Tableau</span>
-									<p>Visualizes all passes made by a player in a game to evaluate passing performance, distribution, accuracy, and areas for improvement.</p>
-									<ul class="actions">
-										<li><a href="https://github.com/Lekan-E/Sport-Projects/tree/main/Pass%20Map" target="_blank" class="button primary">Github</a></li>
-										<li><a href="https://public.tableau.com/app/profile/lekanelegbede/viz/NigeriaAFCONPassMap/Team" target="_blank" class="button primary">Dashboard</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/player-goal-involvement.html" class="image"><img src="images/sports/goalinvolvement.png" alt="" /></a>
-									<h3>Player Goal Involvement</h3>
-									<span class="project-tools">Python | Tableau</span>
-									<p>Represents a player's involvement in goals through goals and assists, identifying patterns in preferred shooting locations or assist zones.</p>
-									<ul class="actions">
-										<li><a href="https://public.tableau.com/app/profile/lekanelegbede/viz/GoalContribution_17188303145080/GoalInvolvementDash" target="_blank" class="button primary">Dashboard</a></li>
-										<li><a href="https://github.com/Lekan-E/Sport-Projects/tree/main/Goal%20Involvements" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/team-shotmap.html" class="image"><img src="images/sports/teamgoalmap.png" alt="" /></a>
-									<h3>Team Shotmap</h3>
-									<span class="project-tools">Python | Tableau</span>
-									<p>Accounts for shot outcomes including goals, shots off target, and saves — with key metrics like xG, xG Differential, and xG per Shot.</p>
-									<ul class="actions">
-										<li><a href="https://public.tableau.com/app/profile/lekanelegbede/viz/AFCONShotMap/MainDashboard" target="_blank" class="button primary">Dashboard</a></li>
-										<li><a href="https://github.com/Lekan-E/Sport-Projects/tree/main/AFCON%20Shot%20Map" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-								<article>
-									<a href="projects/league-table-bumpy.html" class="image"><img src="images/sports/leaguetable.png" alt="" /></a>
-									<h3>Bumpy Chart — Week-to-Week League Table</h3>
-									<span class="project-tools">Python | Tableau</span>
-									<p>Shows how each team's ranking fluctuated throughout the season, highlighting dramatic changes in form and comparing performance trends.</p>
-									<ul class="actions">
-										<li><a href="https://public.tableau.com/app/profile/lekanelegbede/viz/BumpyChartWeek-WeekLeagueTable/BumpyDashboard?publish=yes" target="_blank" class="button primary">Dashboard</a></li>
-										<li><a href="https://github.com/Lekan-E/Sport-Projects/tree/main/Bundesliga%20Bumpy%20Chart" target="_blank" class="button primary">Github</a></li>
-									</ul>
-								</article>
-
-							</div><!-- end .posts.scrollable -->
-							</div><!-- end .posts-scroll-wrapper -->
-
-							</section>
-
-							<!-- Creative Work -->
-							<section id="creative">
-								<header class="main section-header-row">
-									<div>
-										<h1>Designs</h1>
-										<p>Social media graphics, video edits, and visual designs for my local community</p>
-									</div>
-									<div class="scroll-arrows">
-										<button class="scroll-arrow" onclick="scrollCarousel('creative-scroll', -1)">&#8592;</button>
-										<button class="scroll-arrow" onclick="scrollCarousel('creative-scroll', 1)">&#8594;</button>
-									</div>
-								</header>
-
-								<div class="posts-scroll-wrapper">
-								<div class="creative-scroll" id="creative-scroll">
-
-									<!-- Replace src with your actual image paths -->
-									<div class="creative-item">
-										<img src="images/graphics/2026 Prem GraphicV2.jpg" alt="Graphic 2" />
-									</div>
-									<div class="creative-item">
-										<img src="images/graphics/2.png" alt="Graphic 1" />
-									</div>
-									<div class="creative-item">
-										<img src="images/graphics/MC1.jpg" alt="Graphic 8" />
-									</div>
-									<div class="creative-item">
-										<img src="images/graphics/WP.jpg" alt="Graphic 3" />
-									</div>
-									<div class="creative-item">
-										<img src="images/graphics/BU15 T1.png" alt="Graphic 5" />
-									</div>
-									<div class="creative-item">
-										<img src="images/graphics/BU15.jpg" alt="Graphic 6" />
-									</div>
-									<div class="creative-item">
-										<img src="images/graphics/Finals Girls RAW - Copy.jpg" alt="Graphic 7" />
-									</div>
-									<div class="creative-item">
-										<img src="images/graphics/GU18 T1.png" alt="Graphic 8" />
-									</div>
-									<div class="creative-item">
-										<img src="images/graphics/OSU BU15 T2.png" alt="Graphic 8" />
-									</div>
-									
-								
-									
-
-								</div>
-								</div>
-							</section>
-
-						</div>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Olamilekan Elegbede | Data Scientist, Data Analyst and AI Operations</title>
+	<meta name="description" content="Portfolio of Olamilekan Elegbede: AI agents, machine learning and business intelligence projects, with live apps, dashboards and case studies." />
+	<meta property="og:title" content="Olamilekan Elegbede | Data Scientist, Data Analyst and AI Operations" />
+	<meta property="og:description" content="AI agents, machine learning and business intelligence projects with live apps, dashboards and case studies." />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://lekan-e.github.io/portfolio/images/IMG_3433.jpg" />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23614839'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3eee4'%3EOla%3C/text%3E%3C/svg%3E" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="assets/css/site.css" />
+	<script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme-v2") || "light");</script>
+</head>
+<body>
+	<a class="skip" href="#projects">Skip to projects</a>
+
+	<header class="site-header">
+		<div class="wrap">
+			<a class="wordmark" href="#top" aria-label="Back to top">Ola</a>
+			<nav class="nav" aria-label="Main">
+				<a href="#projects">Projects</a>
+				<a href="#experience">Experience</a>
+				<a href="#skills">Skills</a>
+				<a href="#education">Education</a>
+				<a href="#contact">Contact</a>
+				<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+					<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+					<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+				</button>
+			</nav>
+		</div>
+	</header>
+
+	<main id="top">
+
+		<!-- Hero -->
+		<section class="hero">
+			<div class="wrap">
+				<div>
+					<p class="eyebrow">Data Scientist · Data Analyst · AI Operations · Machine Learning</p>
+					<h1>I build AI and data systems that teams actually use.</h1>
+					<p class="lede">I’m Olamilekan, a data analyst moving into data science and applied AI. I build ML models, AI agents and dashboards that solve real business problems. Below is the work, with live apps and code you can open.</p>
+					<div class="actions">
+						<a class="btn btn--solid" href="#projects">View projects</a>
+						<a class="btn" href="assets/pdf/Olamilekan_Elegbede_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+						<a class="btn" href="https://www.linkedin.com/in/lekanelegbede/" target="_blank" rel="noopener">LinkedIn</a>
 					</div>
-
-
+					<div class="socials">
+						<a class="link" href="https://github.com/Lekan-E" target="_blank" rel="noopener">GitHub ↗</a>
+						<a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/vizzes" target="_blank" rel="noopener">Tableau Public ↗</a>
+					</div>
+				</div>
+				<figure class="portrait">
+					<img src="images/IMG_3433.jpg" alt="Portrait of Olamilekan Elegbede" width="900" height="1125" />
+				</figure>
 			</div>
+			<div class="wrap stats">
+				<ul>
+					<li><strong>$1.2M+</strong><span>advertiser spend contributed for Meta in 4 months</span></li>
+					<li><strong>90%</strong><span>budget compliance from a KPI dashboard at RBC</span></li>
+					<li><strong>2+ hrs</strong><span>saved daily by 3 custom AI agents at RBC</span></li>
+					<li><strong>2.2x</strong><span>return on ad spend, with 30% lower cost-per-result</span></li>
+				</ul>
+			</div>
+		</section>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+		<!-- Featured work -->
+		<section class="block" id="projects">
+			<div class="wrap">
+				<div class="sec-head">
+					<h2>Selected work</h2>
+					<p>Three projects that show the full path from raw data to a model or product someone can use.</p>
+				</div>
+				<div class="cards">
+				<article class="card">
+					<a class="thumb" href="projects/xgboost-price-prediction.html" tabindex="-1" aria-hidden="true"><img src="images/data/bike-app.png" alt="Streamlit dynamic pricing app with a route map between two bike-share stations" loading="lazy" /></a>
+					<p class="tags">Python · XGBoost · Streamlit · OpenAI</p>
+					<h3><a href="projects/xgboost-price-prediction.html">Dynamic Pricing Algorithm for a Bike-Share Service</a></h3>
+					<p class="desc">An end-to-end Streamlit app that prices trips dynamically from an XGBoost model trained on historical rides (peak hours, demand patterns, bike type, weather). It adds interactive route mapping and GPT-4 route descriptions for trip planning.</p>
+					<div class="links"><a class="link" href="projects/xgboost-price-prediction.html">Case study →</a><a class="link" href="https://bikeshareapp.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a><a class="link" href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" rel="noopener">Report ↗</a></div>
+				</article>
+				<article class="card">
+					<a class="thumb" href="projects/ottawa-safety-clustering.html" tabindex="-1" aria-hidden="true"><img src="images/projects/neighbourhoodcluster/map.png" alt="Map of Ottawa neighbourhoods coloured by safety cluster" loading="lazy" /></a>
+					<p class="tags">Machine learning · K-Means · Python</p>
+					<h3><a href="projects/ottawa-safety-clustering.html">Mapping Ottawa Neighbourhoods into Six Safety Profiles</a></h3>
+					<p class="desc">K-Means on 104 neighbourhoods and 348,000 incidents (2018–2025). Centretown turns out to be a cluster of one.</p>
+					<div class="links"><a class="link" href="projects/ottawa-safety-clustering.html">Case study →</a><a class="link" href="https://ottawa-neighbourhood.onrender.com/" target="_blank" rel="noopener">Live app ↗</a><a class="link" href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Neigbourhood%20Clustering%20with%20ML" target="_blank" rel="noopener">GitHub ↗</a><a class="link" href="https://medium.com/@lekanelegbede414/mapping-ottawa-neighbourhoods-into-six-distinct-safety-profiles-233e5f0c4077" target="_blank" rel="noopener">Report ↗</a></div>
+				</article>
+				<article class="card">
+					<a class="thumb" href="projects/bikeshare-customer-insights.html" tabindex="-1" aria-hidden="true"><img src="images/data/bike share.jpg" alt="Dashboard of bike-share customer segments" loading="lazy" /></a>
+					<p class="tags">Python · K-Means · Tableau</p>
+					<h3><a href="projects/bikeshare-customer-insights.html">Customer Insights for a Bike-Share Company</a></h3>
+					<p class="desc">Over 5 million ride records analysed to find what drives member conversion and where operations can improve.</p>
+					<div class="links"><a class="link" href="projects/bikeshare-customer-insights.html">Case study →</a><a class="link" href="https://medium.com/@lekanelegbede414/analysis-to-boost-customer-acquisition-and-optimize-operations-3fbc2fef4bf7" target="_blank" rel="noopener">Report ↗</a><a class="link" href="https://github.com/Lekan-E/Analysis-for-a-Bike-Sharing-Company-to-Boost-Member-Conversion" target="_blank" rel="noopener">GitHub ↗</a></div>
+				</article>
+				</div>
+			</div>
+		</section>
 
-		<script>
-			document.querySelectorAll('.posts.scrollable, .creative-scroll').forEach(function(el) {
-				var isDown = false, startX, scrollLeft;
-				el.addEventListener('mousedown', function(e) {
-					isDown = true;
-					el.style.cursor = 'grabbing';
-					startX = e.pageX - el.offsetLeft;
-					scrollLeft = el.scrollLeft;
-				});
-				el.addEventListener('mouseleave', function() { isDown = false; el.style.cursor = 'grab'; });
-				el.addEventListener('mouseup', function() { isDown = false; el.style.cursor = 'grab'; });
-				el.addEventListener('mousemove', function(e) {
-					if (!isDown) return;
-					e.preventDefault();
-					var x = e.pageX - el.offsetLeft;
-					el.scrollLeft = scrollLeft - (x - startX);
-				});
-				el.style.cursor = 'grab';
-			});
+		<!-- Experience -->
+		<section class="block" id="experience">
+			<div class="wrap">
+				<div class="sec-head"><h2>Experience</h2></div>
+				<ul class="entries">
+					<li>
+						<div class="when-col">
+							<p class="when">Sep 2026 – Dec 2026</p>
+							<span class="logo-tile"><img src="images/logos/rbc.png" alt="Royal Bank of Canada logo" loading="lazy" /></span>
+						</div>
+						<div>
+							<h3>Data Analyst Co-op</h3>
+							<p class="org">Royal Bank of Canada (RBC) · Toronto, ON</p>
+							<p class="desc">At RBC I worked with program managers and finance leadership on two problems: seeing budget variance earlier, and taking repetitive reporting off busy people. The first was a financial dashboard built on MIS data. It tracked KPIs across 5 business units and alerted leaders when spend drifted from forecast, resulting in 90% budget compliance. I also built a program portfolio dashboard in HTML, JavaScript and Chart.js showing budget vs. spend, RAG status and roadmap by program and function.</p>
+							<p class="desc">The second was a set of custom AI agents. I led the design and rollout of 3 for program managers, from requirements through testing and onboarding, versioning each iteration on its own Git/GitHub branch. Together they saved over 2 hours a day. Other agents pulled issues from the Jira API into PPTX and HTML reports for CFO stakeholders, turned 10+ weekly meeting transcripts into minutes, follow-up emails and a 200+ item RAID log, and used a SharePoint MCP to roll updates from 13 initiatives into one executive report. Ad-hoc report requests now run 67% faster. I also presented an A/B-tested analysis of prompting techniques that saved 27–64% of output tokens, to help drive adoption.</p>
+						</div>
+					</li>
+					<li>
+						<div class="when-col">
+							<p class="when">Jun 2025 – Jan 2026</p>
+							<span class="logo-tile"><img src="images/logos/accenture.png" alt="Accenture logo" loading="lazy" /></span>
+						</div>
+						<div>
+							<h3>Marketing Analyst (On-site)</h3>
+							<p class="org">Accenture – Meta · Ottawa, ON</p>
+							<p class="desc">At Accenture I supported Meta’s advertisers, analyzing marketing data for 200+ business accounts to find trends and shape campaign strategy. That work contributed $1.2M+ in advertiser spend for Meta in 4 months.</p>
+							<p class="desc">Much of my effort went into making the analysis repeatable. I automated 10 daily Power BI reports for managers tracking CPR, ROAS and CTR, which drove a 60% increase in campaign implementations. I also designed A/B tests on creatives and custom audience targeting for sales and lead-generation campaigns, cutting cost-per-result by 30% and lifting return on ad spend 2.2x.</p>
+						</div>
+					</li>
+					<li>
+						<div class="when-col">
+							<p class="when">Apr 2023 – Oct 2025</p>
+							<span class="logo-tile"><img src="images/logos/ocsl.png" alt="Ottawa Carleton Soccer League logo" loading="lazy" /></span>
+						</div>
+						<div>
+							<h3>Media Coordinator</h3>
+							<p class="org">Ottawa Carleton Soccer League · Ottawa, ON</p>
+							<p class="desc">As Media Coordinator for the Ottawa Carleton Soccer League, I handled the league’s content and paid advertising. I published 200+ pieces of content across YouTube and Instagram, building a fan engagement channel that grew subscribers by 400%. I also designed and monitored 20+ paid Meta campaigns with custom audience targeting, lifting year-over-year seasonal registration by 20% and freeing the league to put resources into other channels.</p>
+							<p class="desc">The analytics side grew out of that work. I wrote a Python script to consolidate engagement data across channels, used Pandas to explore audience behaviour by age and content preference, and built an interactive dashboard that tracked daily campaign performance against spend, so the team could adjust as results came in.</p>
+						</div>
+					</li>
+					<li>
+						<div class="when-col">
+							<p class="when">Oct 2022 – Nov 2023</p>
+							<span class="logo-tile"><img src="images/logos/bestbuy.png" alt="Best Buy Canada logo" loading="lazy" /></span>
+						</div>
+						<div>
+							<h3>Customer Service Specialist</h3>
+							<p class="org">Best Buy Canada · Ottawa, Canada</p>
+							<p class="desc">Delivered measurable impact through fraud prevention, process improvement and data-driven service strategies that reduced return losses and boosted customer satisfaction scores.</p>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</section>
 
-			function scrollCarousel(id, direction) {
-				var el = document.getElementById(id);
-				var child = el.querySelector('article, .creative-item');
-				var cardWidth = child ? child.offsetWidth + 16 : 260;
-				el.scrollBy({ left: direction * cardWidth * 2, behavior: 'smooth' });
-			}
-		</script>
+		<!-- Skills -->
+		<section class="block" id="skills">
+			<div class="wrap">
+				<div class="sec-head"><h2>Skills and tools</h2></div>
+				<div class="skills">
+				<div><h3>Machine learning and AI</h3><ul class="chips"><li>Scikit-learn</li><li>XGBoost</li><li>TensorFlow</li><li>Classification and regression</li><li>Clustering (K-means, DBSCAN)</li><li>Feature selection</li><li>Outlier detection</li><li>End-to-end ML pipelines</li><li>Custom AI agents</li><li>Prompt engineering</li><li>MCP</li><li>OpenAI API (GPT-4)</li></ul></div>
+				<div><h3>Python, SQL and data</h3><ul class="chips"><li>Python</li><li>SQL</li><li>Pandas</li><li>NumPy</li><li>SciPy</li><li>Matplotlib</li><li>MySQL</li><li>Microsoft SQL Server</li><li>PostgreSQL</li><li>HTML / CSS</li></ul></div>
+				<div><h3>BI and visualization</h3><ul class="chips"><li>Tableau</li><li>Power BI</li><li>Looker Studio</li><li>Microsoft Fabric</li><li>Excel</li><li>Data visualization</li><li>A/B testing</li><li>RFM segmentation</li><li>Exploratory data analysis</li></ul></div>
+				<div><h3>Automation and tools</h3><ul class="chips"><li>Jira API</li><li>SharePoint</li><li>Chart.js</li><li>Git / GitHub</li><li>AWS</li><li>Jupyter Notebook</li><li>Database administration</li><li>Meta Ads Manager</li></ul></div>
+				</div>
+			</div>
+		</section>
 
-	</body>
+		<!-- Education -->
+		<section class="block" id="education">
+			<div class="wrap">
+				<div class="sec-head"><h2>Education and certifications</h2></div>
+				<ul class="entries">
+					<li>
+						<div class="when-col">
+							<p class="when">Jan 2026 – Dec 2026</p>
+							<span class="logo-tile"><img src="images/logos/algonquin.png" alt="Algonquin College logo" loading="lazy" /></span>
+						</div>
+						<div><h3>Business Intelligence Systems Infrastructure</h3><p class="org">Algonquin College · Ottawa, Canada</p></div>
+					</li>
+					<li>
+						<div class="when-col">
+							<p class="when">Jun 2023</p>
+							<span class="logo-tile"><img src="images/logos/carleton.png" alt="Carleton University logo" loading="lazy" /></span>
+						</div>
+						<div><h3>BEng in Communications Engineering</h3><p class="org">Carleton University · Ottawa, Canada</p></div>
+					</li>
+					<li>
+						<p class="when">2024</p>
+						<div>
+							<h3>Tableau Desktop Specialist</h3>
+							<p class="desc">Certified in foundational Tableau Desktop and data analytics skills.</p>
+							<p class="links"><a class="link" href="https://www.credly.com/badges/c0f51808-e28b-4d3e-9eb4-21ce3b876edd/public_url" target="_blank" rel="noopener">Verify ↗</a></p>
+						</div>
+					</li>
+					<li>
+						<p class="when">2025</p>
+						<div>
+							<h3>Anti-Money Laundering Concepts</h3>
+							<p class="desc">Stages of money laundering, KYC, customer due diligence, sanctions and politically exposed persons.</p>
+							<p class="links"><a class="link" href="https://www.udemy.com/certificate/UC-0cd98a95-e2cd-4240-b967-a9f0577ecade/" target="_blank" rel="noopener">Verify ↗</a></p>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- More projects -->
+		<section class="block">
+			<div class="wrap">
+				<div class="sec-head">
+					<h2>More projects</h2>
+					<p>Dashboards, SQL and automation work.</p>
+				</div>
+				<div class="cards cards--small">
+				<article class="card">
+					<a class="thumb" href="projects/canada-gas-prices.html" tabindex="-1" aria-hidden="true"><img src="images/data/Gas Dashboard.png" alt="Tableau dashboard of Canadian gas prices" loading="lazy" /></a>
+					<p class="tags">Python · Tableau · MySQL · Excel</p>
+					<h3><a href="projects/canada-gas-prices.html">Canada Gas Prices, 1990–2024</a></h3>
+					<p class="desc">Statistics Canada pump-price data from 1990 to 2024: provincial differences, year-over-year change and summer seasonality.</p>
+					<div class="links"><a class="link" href="projects/canada-gas-prices.html">Case study →</a><a class="link" href="https://public.tableau.com/views/GasPriceDashboard_17278422265350/MainDashboard?:language=en-US&amp;:sid=&amp;:redirect=auth&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener">Dashboard ↗</a><a class="link" href="https://github.com/Lekan-E/Analysis-of-Canadian-Gas-Prices" target="_blank" rel="noopener">GitHub ↗</a></div>
+				</article>
+				<article class="card">
+					<a class="thumb" href="projects/ottawa-auto-theft.html" tabindex="-1" aria-hidden="true"><img src="images/data/map.png" alt="Map of auto theft locations in Ottawa" loading="lazy" /></a>
+					<p class="tags">SQL · Python</p>
+					<h3><a href="projects/ottawa-auto-theft.html">Ottawa Auto Theft Analysis</a></h3>
+					<p class="desc">7,826 car thefts (2018–2023): trends, recovery rates, financial loss and high-risk areas.</p>
+					<div class="links"><a class="link" href="projects/ottawa-auto-theft.html">Case study →</a><a class="link" href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Auto%20Theft%20Analysis" target="_blank" rel="noopener">GitHub ↗</a><a class="link" href="https://github.com/Lekan-E/City-of-Ottawa-Projects/blob/main/Auto%20Theft%20Analysis/Auto%20Theft%20Report.pdf" target="_blank" rel="noopener">Report ↗</a></div>
+				</article>
+				<article class="card">
+					<a class="thumb" href="projects/ottawa-bike-theft.html" tabindex="-1" aria-hidden="true"><img src="images/data/Overview.png" alt="Tableau overview of bike theft in Ottawa" loading="lazy" /></a>
+					<p class="tags">Tableau</p>
+					<h3><a href="projects/ottawa-bike-theft.html">Ottawa Bike Theft Dashboard</a></h3>
+					<p class="desc">Interactive dashboard of bike theft patterns across Ottawa neighbourhoods.</p>
+					<div class="links"><a class="link" href="projects/ottawa-bike-theft.html">Case study →</a><a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/viz/BikeTheftOttawa/Overview" target="_blank" rel="noopener">Dashboard ↗</a></div>
+				</article>
+				<article class="card">
+					<a class="thumb" href="projects/marketing-customer-insights.html" tabindex="-1" aria-hidden="true"><img src="images/data/marketingdash.png" alt="Executive summary dashboard for online sales and marketing" loading="lazy" /></a>
+					<p class="tags">Tableau · SQL</p>
+					<h3><a href="projects/marketing-customer-insights.html">Marketing and Customer Insights</a></h3>
+					<p class="desc">Sales, marketing and customer insights across 310 products and 10 business lines.</p>
+					<div class="links"><a class="link" href="projects/marketing-customer-insights.html">Case study →</a><a class="link" href="https://github.com/Lekan-E/Marketing-and-Sale-Analysis/blob/main/README.md" target="_blank" rel="noopener">GitHub ↗</a><a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/viz/OnlineSalesandMarketing_17393277783220/ExecutiveSummary" target="_blank" rel="noopener">Dashboard ↗</a></div>
+				</article>
+				<article class="card">
+					<a class="thumb" href="projects/revenue-kpi-dashboard.html" tabindex="-1" aria-hidden="true"><img src="images/data/Ride Dashboard.png" alt="Tableau dashboard of monthly revenue KPIs" loading="lazy" /></a>
+					<p class="tags">Tableau</p>
+					<h3><a href="projects/revenue-kpi-dashboard.html">Monthly Revenue KPI Dashboard</a></h3>
+					<p class="desc">Stakeholder-ready dashboard tracking revenue, trips, ride duration and station performance.</p>
+					<div class="links"><a class="link" href="projects/revenue-kpi-dashboard.html">Case study →</a><a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/viz/HRDailyRidesDashboard/RideDashboard" target="_blank" rel="noopener">Dashboard ↗</a></div>
+				</article>
+				<article class="card">
+					<a class="thumb" href="projects/sales-performance.html" tabindex="-1" aria-hidden="true"><img src="images/data/sales performance.png" alt="Sales performance dashboard" loading="lazy" /></a>
+					<p class="tags">Python · SQL · Tableau</p>
+					<h3><a href="projects/sales-performance.html">Sales Performance Overview</a></h3>
+					<p class="desc">Product sales records for a retail company, analysed for trends and performance drivers.</p>
+					<div class="links"><a class="link" href="projects/sales-performance.html">Case study →</a><a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/viz/MavinHRSalesOverview/Dashboard1" target="_blank" rel="noopener">Dashboard ↗</a></div>
+				</article>
+				<article class="card">
+					<a class="thumb" href="projects/sports-league-database.html" tabindex="-1" aria-hidden="true"><img src="images/data/portfolio db image.jpg" alt="Entity relationship diagram of a sports league database" loading="lazy" /></a>
+					<p class="tags">SQL</p>
+					<h3><a href="projects/sports-league-database.html">Sports League Booking Database</a></h3>
+					<p class="desc">A relational database that automates bookings and registration for a sports league.</p>
+					<div class="links"><a class="link" href="projects/sports-league-database.html">Case study →</a><a class="link" href="https://github.com/Lekan-E/Sports-League-Booking-and-Registration-System" target="_blank" rel="noopener">GitHub ↗</a></div>
+				</article>
+				<article class="card">
+					<a class="thumb" href="projects/udemy-price-tracker.html" tabindex="-1" aria-hidden="true"><img src="images/data/udemy_course.jpg" alt="Udemy course price tracker" loading="lazy" /></a>
+					<p class="tags">Python · API · Process Automation</p>
+					<h3><a href="projects/udemy-price-tracker.html">Udemy Price Tracker</a></h3>
+					<p class="desc">Daily price scraper that emails an alert when a course price drops.</p>
+					<div class="links"><a class="link" href="projects/udemy-price-tracker.html">Case study →</a><a class="link" href="https://github.com/Lekan-E/Udemy-Course-Price-Tracker" target="_blank" rel="noopener">GitHub ↗</a></div>
+				</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- Sports analytics -->
+		<section class="block">
+			<div class="wrap">
+				<div class="sec-head">
+					<h2>Sports analytics</h2>
+					<p>Personal projects using StatsBomb event data, Python and Tableau.</p>
+				</div>
+				<ul class="rows">
+				<li><h3><a href="projects/bayer-leverkusen.html">Bayer Leverkusen 2023/24 Unbeaten Season</a></h3><p class="tags">Statsbomb API · Python · Tableau</p><div class="links"><a class="link" href="https://drive.google.com/file/d/1bex78jMgEpmcLBdzJJhDpjfFvq2oyT-p/view?usp=sharing" target="_blank" rel="noopener">Report ↗</a><a class="link" href="https://github.com/Lekan-E/Analyzing-Bayer-Leverkusen-Unbeaten-Season" target="_blank" rel="noopener">GitHub ↗</a></div></li>
+				<li><h3><a href="projects/euros-2024-finals.html">Men’s EUROs 2024 Final Report</a></h3><p class="tags">Statsbomb API · Python · Tableau</p><div class="links"><a class="link" href="https://drive.google.com/file/d/1J2A8FqRaQfT-kiX4X8rQEu15248x4ucq/view?usp=sharing" target="_blank" rel="noopener">Report ↗</a><a class="link" href="https://github.com/Lekan-E/Automated-Post-Match-Analysis-Report" target="_blank" rel="noopener">GitHub ↗</a></div></li>
+				<li><h3><a href="projects/avg-player-position.html">Average Team and Player Position</a></h3><p class="tags">Python · Statsbomb API</p><div class="links"><a class="link" href="https://youtu.be/ZMftKxuL9T4?si=7GQTNx6GHCJFU-xt" target="_blank" rel="noopener">YouTube ↗</a><a class="link" href="https://github.com/Lekan-E/Sport-Projects" target="_blank" rel="noopener">GitHub ↗</a></div></li>
+				<li><h3><a href="projects/combined-shotmap.html">Combined Game Shotmap</a></h3><p class="tags">Python · Tableau</p><div class="links"><a class="link" href="https://youtu.be/TFodawhtVmk" target="_blank" rel="noopener">YouTube ↗</a><a class="link" href="https://github.com/Lekan-E/Sport-Projects/tree/main/Combined%20Game%20Shot%20Map" target="_blank" rel="noopener">GitHub ↗</a></div></li>
+				<li><h3><a href="projects/pass-network.html">Team Pass Network</a></h3><p class="tags">Python · Tableau</p><div class="links"><a class="link" href="https://github.com/Lekan-E/Sport-Projects/tree/main/AFCON%20Pass%20Network" target="_blank" rel="noopener">GitHub ↗</a><a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/viz/AFCONFinalPassNetwork/PassNetwork" target="_blank" rel="noopener">Dashboard ↗</a></div></li>
+				<li><h3><a href="projects/player-pass-map.html">Player Pass Map</a></h3><p class="tags">Python · Tableau</p><div class="links"><a class="link" href="https://github.com/Lekan-E/Sport-Projects/tree/main/Pass%20Map" target="_blank" rel="noopener">GitHub ↗</a><a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/viz/NigeriaAFCONPassMap/Team" target="_blank" rel="noopener">Dashboard ↗</a></div></li>
+				<li><h3><a href="projects/player-goal-involvement.html">Player Goal Involvement</a></h3><p class="tags">Python · Tableau</p><div class="links"><a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/viz/GoalContribution_17188303145080/GoalInvolvementDash" target="_blank" rel="noopener">Dashboard ↗</a><a class="link" href="https://github.com/Lekan-E/Sport-Projects/tree/main/Goal%20Involvements" target="_blank" rel="noopener">GitHub ↗</a></div></li>
+				<li><h3><a href="projects/team-shotmap.html">Team Shotmap</a></h3><p class="tags">Python · Tableau</p><div class="links"><a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/viz/AFCONShotMap/MainDashboard" target="_blank" rel="noopener">Dashboard ↗</a><a class="link" href="https://github.com/Lekan-E/Sport-Projects/tree/main/AFCON%20Shot%20Map" target="_blank" rel="noopener">GitHub ↗</a></div></li>
+				<li><h3><a href="projects/league-table-bumpy.html">Week-to-Week League Table (Bumpy Chart)</a></h3><p class="tags">Python · Tableau</p><div class="links"><a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/viz/BumpyChartWeek-WeekLeagueTable/BumpyDashboard?publish=yes" target="_blank" rel="noopener">Dashboard ↗</a><a class="link" href="https://github.com/Lekan-E/Sport-Projects/tree/main/Bundesliga%20Bumpy%20Chart" target="_blank" rel="noopener">GitHub ↗</a></div></li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- Contact -->
+		<section class="block contact" id="contact">
+			<div class="wrap">
+				<h2>Let’s work together</h2>
+				<p>I’m open to data scientist, data analyst, AI operations and business intelligence roles. The quickest way to reach me is email.</p>
+				<div class="actions">
+					<a class="btn btn--solid" href="mailto:lekanelegbede414@gmail.com">Email me</a>
+					<a class="btn" href="assets/pdf/Olamilekan_Elegbede_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+						<a class="btn" href="https://www.linkedin.com/in/lekanelegbede/" target="_blank" rel="noopener">LinkedIn</a>
+				</div>
+				<div class="socials">
+					<a class="link" href="https://github.com/Lekan-E" target="_blank" rel="noopener">GitHub ↗</a>
+					<a class="link" href="https://public.tableau.com/app/profile/lekanelegbede/vizzes" target="_blank" rel="noopener">Tableau Public ↗</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap"><span>© 2026 Olamilekan Elegbede</span><a class="link" href="#top">Back to top ↑</a></div>
+	</footer>
+
+	<script src="assets/js/site.js"></script>
+</body>
 </html>

@@ -1,0 +1,68 @@
+/* =============================================
+   Case-study pages (projects/*.html)
+   Loaded after site.css, which provides the palette,
+   header, buttons, links and chips.
+   ============================================= */
+
+.case { width: min(46rem, 100% - 3rem); margin: 0 auto; padding-block: clamp(2.5rem, 6vw, 4.5rem) 4rem; }
+.case-wide { width: min(64rem, 100% - 3rem); margin: 0 auto; }
+
+.back { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color .2s; }
+.back:hover { color: var(--text); }
+
+/* Header */
+.case-head .eyebrow { margin-bottom: 1rem; }
+.case-head h1 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); letter-spacing: -.01em; }
+.case-head .lede { margin-top: 1.25rem; color: var(--muted); font-size: 1.08rem; }
+.case-head .chips { margin-top: 1.5rem; }
+.case-head .actions { margin-top: 1.75rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+
+/* Quick facts */
+.facts { margin: 2.25rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); border-block: 1px solid var(--line); }
+.facts div { padding: 1rem 1rem 1rem 0; }
+.facts dt { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.facts dd { margin: .25rem 0 0; font-size: .92rem; }
+
+.case-hero { margin-top: 2.5rem; margin-bottom: 0; }
+.case-hero img { width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+
+/* Body (class names kept from the original pages) */
+.project-section { margin-top: 3rem; }
+.project-section h2, .project-cta h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+.project-section p, .project-cta p { margin-top: 1rem; color: var(--text); line-height: 1.75; }
+.project-section p:first-of-type { margin-top: 0; }
+.project-section h3 { font-size: 1.15rem; margin-top: 2rem; }
+
+.insights-list { margin-top: 1.25rem; }
+.insights-list li { position: relative; padding-left: 1.2rem; margin-top: .7rem; line-height: 1.7; }
+.insights-list li::before { content: ""; position: absolute; left: 0; top: .85em; width: .5rem; height: 1px; background: var(--accent); }
+
+.table-scroll { overflow-x: auto; margin: 1.5rem 0 2rem; }
+.report-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.report-table th { text-align: left; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); padding: .6rem .9rem .6rem 0; border-bottom: 1px solid var(--text); white-space: nowrap; }
+.report-table td { padding: .6rem .9rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+.project-image-row { margin: 1.75rem 0; display: flex; gap: 1rem; flex-wrap: wrap; }
+.project-image-row img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+
+/* Ending */
+.project-cta { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.project-cta .actions { margin-top: 1.5rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+.next { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* Numbered method steps */
+.tech-steps { display: flex; flex-direction: column; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+.tech-step { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.step-num { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
+.tech-step h3 { margin: 0; font-size: 1.05rem; }
+.tech-step p { margin-top: .4rem; color: var(--muted); }
+
+/* Data source tiles and metric tiles */
+.data-sources, .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.data-source-card, .metric-card { border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem; background: var(--surface); }
+.data-num, .metric-value { display: block; font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: var(--accent); line-height: 1.15; }
+.data-source-card h3 { margin: .4rem 0 0; font-size: 1rem; }
+.data-source-card p, .metric-label, .metric-note { display: block; margin-top: .3rem; font-size: .85rem; color: var(--muted); }
+.use-case-list { margin-top: 1rem; }
+.use-case-list li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .tech-step { grid-template-columns: 2.2rem 1fr; } }

@@ -1,95 +1,57 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-	<title>Ottawa Neighbourhood Safety Clustering | Olamilekan E</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="../assets/css/main.css" />
-	<link rel="stylesheet" href="../assets/css/project.css" />
-	<style>
-		.report-table {
-			width: 100%;
-			border-collapse: collapse;
-			margin: 1.5rem 0 2rem 0;
-			font-size: 0.88em;
-		}
-		.report-table th {
-			background: var(--accent-color);
-			color: #fff;
-			padding: 0.6rem 0.9rem;
-			text-align: left;
-			font-weight: 600;
-		}
-		.report-table td {
-			padding: 0.55rem 0.9rem;
-			border-bottom: 1px solid var(--border-color);
-			color: var(--text-color);
-			vertical-align: top;
-		}
-		.report-table tr:last-child td {
-			border-bottom: none;
-		}
-		.report-table tr:nth-child(even) td {
-			background: rgba(128,128,128,0.05);
-		}
-	</style>
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Mapping Ottawa Neighbourhoods into Six Distinct Safety Profiles | Olamilekan Elegbede</title>
+	<meta name="description" content="A K-Means analysis of 104 Ottawa neighbourhoods across 348,000 incidents (2018–2025) reveals a city split between quiet residential communities and a conce" />
+	<meta property="og:title" content="Mapping Ottawa Neighbourhoods into Six Distinct Safety Profiles" />
+	<meta property="og:description" content="A K-Means analysis of 104 Ottawa neighbourhoods across 348,000 incidents (2018–2025) reveals a city split between quiet residential communities and a conce" />
+	<meta property="og:type" content="article" />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23614839'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3eee4'%3EOla%3C/text%3E%3C/svg%3E" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="../assets/css/site.css" />
+	<link rel="stylesheet" href="../assets/css/case-study.css" />
+	<script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme-v2") || "light");</script>
 </head>
-<body class="is-preload">
-	<script>document.body.setAttribute("data-theme", localStorage.getItem("theme") || "dark");</script>
-	<div id="wrapper"><div id="main"><div class="inner">
-
-		<nav class="project-nav">
-			<a href="../index.html#projects" class="back-link"><span class="back-arrow">&#8592;</span> Back to Portfolio</a>
-			<span class="project-nav-logo"><strong style="color:var(--accent-color)">OE</strong></span>
-			<button id="theme-toggle" title="Toggle light/dark mode" onclick="toggleTheme()">
-				<svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-				<svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-			</button>
-		</nav>
-		<script>
-			function toggleTheme() {
-				const isDark = document.body.getAttribute("data-theme") === "dark";
-				document.body.setAttribute("data-theme", isDark ? "light" : "dark");
-				localStorage.setItem("theme", isDark ? "light" : "dark");
-				document.getElementById("theme-icon-moon").style.display = isDark ? "none" : "block";
-				document.getElementById("theme-icon-sun").style.display = isDark ? "block" : "none";
-			}
-			(function() {
-				if ((localStorage.getItem("theme") || "dark") === "light") {
-					document.getElementById("theme-icon-moon").style.display = "none";
-					document.getElementById("theme-icon-sun").style.display = "block";
-				}
-			})();
-		</script>
-
-		<header class="project-header">
-			<div class="project-meta">
-				<span class="project-category">Machine Learning &nbsp;·&nbsp; Geospatial Analysis</span>
-				<span class="project-date">2025</span>
-			</div>
-			<h1 class="project-title">Mapping Ottawa Neighbourhoods into Six Distinct Safety Profiles</h1>
-			<p class="project-subtitle">A K-Means analysis of 104 Ottawa neighbourhoods across 348,000 incidents (2018–2025) reveals a city split between quiet residential communities and a concentrated band of high-crime urban areas — with Centretown forming a statistical cluster of one.</p>
-			<div class="project-tags">
-				<span class="tag">Python</span>
-				<span class="tag">K-Means Clustering</span>
-				<span class="tag">Machine Learning</span>
-				<span class="tag">Geospatial</span>
-				<span class="tag">Ottawa Police Service</span>
-			</div>
-			<div class="project-actions">
-				<a href="https://ottawa-neighbourhood.onrender.com/" target="_blank" class="button primary">Web App</a>
-				<a href="https://medium.com/@lekanelegbede414/mapping-ottawa-neighbourhoods-into-six-distinct-safety-profiles-233e5f0c4077" target="_blank" class="button">Read Report</a>
-				<a href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Neigbourhood%20Clustering%20with%20ML" target="_blank" class="button">GitHub</a>
-			</div>
-		</header>
-
-		<div class="project-hero">
-			<img src="../images/projects/neighbourhoodcluster/map.png" alt="Ottawa Neighbourhood Safety Cluster Map" />
+<body>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="wordmark" href="../index.html" aria-label="Home">Ola</a>
+			<nav class="nav" aria-label="Main">
+				<a href="../index.html#projects">All projects</a>
+				<a href="../index.html#contact">Contact</a>
+				<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+					<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+					<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+				</button>
+			</nav>
 		</div>
+	</header>
 
-		<div class="project-body">
+	<main>
+		<article>
+			<div class="case">
+				<header class="case-head">
+					<p class="eyebrow">Machine Learning · Geospatial Analysis · 2025</p>
+					<h1>Mapping Ottawa Neighbourhoods into Six Distinct Safety Profiles</h1>
+					<p class="lede">A K-Means analysis of 104 Ottawa neighbourhoods across 348,000 incidents (2018–2025) reveals a city split between quiet residential communities and a concentrated band of high-crime urban areas — with Centretown forming a statistical cluster of one.</p>
+					<ul class="chips"><li>Python</li><li>K-Means Clustering</li><li>Machine Learning</li><li>Geospatial</li><li>Ottawa Police Service</li></ul>
+					<div class="actions">
+						<a class="btn btn--solid" href="https://ottawa-neighbourhood.onrender.com/" target="_blank" rel="noopener">Live app</a>
+					<a class="btn" href="https://medium.com/@lekanelegbede414/mapping-ottawa-neighbourhoods-into-six-distinct-safety-profiles-233e5f0c4077" target="_blank" rel="noopener">Report</a>
+					<a class="btn" href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Neigbourhood%20Clustering%20with%20ML" target="_blank" rel="noopener">GitHub</a>
+					</div>
+				<dl class="facts"><div><dt>Data</dt><dd>104 neighbourhoods, 348,000 incidents (2018–2025)</dd></div><div><dt>Method</dt><dd>K-Means on 19 crime dimensions, 6 clusters</dd></div><div><dt>Tools</dt><dd>Python, K-Means clustering</dd></div><div><dt>Source</dt><dd>Ottawa Police Service open data</dd></div></dl>
+				</header>
+			</div>
 
-			<section class="project-section">
+			<figure class="case-wide case-hero"><img src="../images/projects/neighbourhoodcluster/map.png" alt="Ottawa Neighbourhood Safety Cluster Map" /></figure>
+
+			<div class="case">
+				<section class="project-section">
 				<h2>Overview</h2>
 				<p>Ottawa presents itself as one of Canada's most livable cities, but beneath that lies a pronounced safety divide. A machine learning analysis of eight years of police and crime data across 104 neighbourhoods reveals that where you live in Ottawa has a dramatic effect on your exposure to crime.</p>
 				<p><em>Centretown</em> stands so far apart from every other neighbourhood that it forms a statistical cluster of one. Meanwhile, 42 rural and low-density areas see fewer than 1,000 incidents combined, and two downtown neighbourhoods account for a disproportionate share of the city's homicides and gun violence.</p>
@@ -101,7 +63,7 @@
 				<p>The map shades each neighbourhood on a six-step green-to-dark-maroon gradient representing its safety cluster, from lowest crime (deep green) to highest (dark maroon). The highest-risk clusters concentrate in the urban core — Centretown, Byward Market, Lowertown, and their immediate surroundings. The suburban ring sits in the mid-range yellows and oranges. The outermost rural areas are a uniform deep green.</p>
 				<p>Six distinct safety clusters were identified using K-means clustering across 19 crime dimensions. Ranked from safest to highest-crime:</p>
 
-				<table class="report-table">
+				<div class="table-scroll"><table class="report-table">
 					<thead>
 						<tr><th>Rank</th><th>Cluster</th><th>Avg Crimes / Neighbourhood</th><th>Neighbourhoods</th><th>Population</th></tr>
 					</thead>
@@ -113,7 +75,7 @@
 						<tr><td>5</td><td>1</td><td>11,785</td><td>7</td><td>73,755</td></tr>
 						<tr><td>6 (Highest)</td><td>2</td><td>52,597</td><td>1</td><td>24,994</td></tr>
 					</tbody>
-				</table>
+				</table></div>
 				
 				<ul class="insights-list">
 					<li>The safest cluster (3) holds 42 neighbourhoods — the largest by count — but most are sparsely populated or non-residential areas (cemeteries, industrial zones). Genuinely quiet residential communities include Kinburn, Pierces Corners, and Sarsfield.</li>
@@ -147,7 +109,7 @@
 					<img src="../images/projects/neighbourhoodcluster/police demand cs crime lvel by cluster.png" alt="Police Demand vs Crime Level by Cluster" />
 				</div>
 
-				<table class="report-table">
+				<div class="table-scroll"><table class="report-table">
 					<thead>
 						<tr><th>Cluster</th><th>Description</th><th>Crimes Per Capita</th><th>Critical Calls Per Capita</th><th>vs. Trend</th></tr>
 					</thead>
@@ -159,7 +121,7 @@
 						<tr><td>1</td><td>High-crime urban core</td><td>1.4799</td><td>0.0517</td><td>Above (over-serviced)</td></tr>
 						<tr><td>2</td><td>Centretown</td><td>2.1044</td><td>0.0527</td><td>Above (over-serviced)</td></tr>
 					</tbody>
-				</table>
+				</table></div>
 
 				<ul class="insights-list">
 					<li><strong>Cluster 2 (Centretown)</strong> sits at the top-right — highest crime per capita and highest critical call rate. Its position on the trend line suggests policing levels are proportionate to its outsized crime volume.</li>
@@ -194,7 +156,7 @@
 					<img src="../images/projects/neighbourhoodcluster/silhouette score per neighbourhood.png" alt="Silhouette Score per Neighbourhood" />
 				</div>
 
-				<table class="report-table">
+				<div class="table-scroll"><table class="report-table">
 					<thead>
 						<tr><th>Cluster</th><th>Avg Silhouette</th><th>Notes</th></tr>
 					</thead>
@@ -206,7 +168,7 @@
 						<tr><td>2</td><td>0.0</td><td>Centretown is so extreme it has no close peers</td></tr>
 						<tr><td>4</td><td>−0.092</td><td>Worst cluster — many neighbourhoods sit closer to another cluster</td></tr>
 					</tbody>
-				</table>
+				</table></div>
 
 				<ul class="insights-list">
 					<li><strong>Ottawa East (Cluster 4): −0.602</strong> is the single most misclassified neighbourhood — its crime profile sits closer to Cluster 1's high-crime urban pattern than the broader Cluster 4 mix.</li>
@@ -234,17 +196,23 @@
 				<p>All data sourced from Ottawa Police Service open data and the Ottawa Neighbourhood Study (ONS). Datasets span 2018–2025 for most crime types; hate crime data extends to 2024 only (the most recent OPS release). Some minor neighbourhood boundary mismatches were resolved through fuzzy name matching and manual validation. Nine neighbourhoods with unresolvable boundary mismatches (primarily Greenbelt areas) were excluded from the analysis. Crime counts are totals across the full analysis period and are not annualised or population-adjusted in the raw figures (per-capita metrics appear where noted).</p>
 			</section>
 
-			<section class="project-cta">
+				<section class="project-cta">
 				<h2>Explore the Project</h2>
 				<p>Explore the live web app, read the full report on Medium, or browse the code on GitHub.</p>
-				<div class="project-actions">
-					<a href="https://ottawa-neighbourhood.onrender.com/" target="_blank" class="button primary">Web App</a>
-					<a href="https://medium.com/@lekanelegbede414/mapping-ottawa-neighbourhoods-into-six-distinct-safety-profiles-233e5f0c4077" target="_blank" class="button">Read Report</a>
-					<a href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Neigbourhood%20Clustering%20with%20ML" target="_blank" class="button">GitHub</a>
+				<div class="actions">
+					<a class="btn btn--solid" href="https://ottawa-neighbourhood.onrender.com/" target="_blank" rel="noopener">Live app</a>
+					<a class="btn" href="https://medium.com/@lekanelegbede414/mapping-ottawa-neighbourhoods-into-six-distinct-safety-profiles-233e5f0c4077" target="_blank" rel="noopener">Report</a>
+					<a class="btn" href="https://github.com/Lekan-E/City-of-Ottawa-Projects/tree/main/Neigbourhood%20Clustering%20with%20ML" target="_blank" rel="noopener">GitHub</a>
 				</div>
 			</section>
+			<nav class="next" aria-label="Next project"><a class="link" href="../index.html#projects">← All projects</a><a class="link" href="bikeshare-customer-insights.html">Next: Customer Insights for a Bike-Share Company →</a></nav>
+			</div>
+		</article>
+	</main>
 
-		</div>
-	</div></div></div>
+	<footer class="site-footer">
+		<div class="wrap"><span>© 2026 Olamilekan Elegbede</span><a class="link" href="../index.html">Back to portfolio</a></div>
+	</footer>
+	<script src="../assets/js/site.js"></script>
 </body>
 </html>

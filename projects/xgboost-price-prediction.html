@@ -10,7 +10,7 @@
 <body class="is-preload">
 
 	<script>
-		document.body.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
+		document.body.setAttribute("data-theme", localStorage.getItem("theme-v2") || "light");
 	</script>
 
 	<div id="wrapper">
@@ -22,7 +22,7 @@
 					<a href="../index.html#projects" class="back-link">
 						<span class="back-arrow">&#8592;</span> Back to Portfolio
 					</a>
-					<span class="project-nav-logo"><strong style="color:var(--accent-color)">OE</strong></span>
+					<span class="project-nav-logo"><strong style="color:var(--accent-color)">Ola</strong></span>
 					<button id="theme-toggle" title="Toggle light/dark mode" onclick="toggleTheme()">
 						<svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
 						<svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -32,13 +32,13 @@
 					function toggleTheme() {
 						const isDark = document.body.getAttribute("data-theme") === "dark";
 						document.body.setAttribute("data-theme", isDark ? "light" : "dark");
-						localStorage.setItem("theme", isDark ? "light" : "dark");
+						localStorage.setItem("theme-v2", isDark ? "light" : "dark");
 						document.getElementById("theme-icon-moon").style.display = isDark ? "none" : "block";
 						document.getElementById("theme-icon-sun").style.display = isDark ? "block" : "none";
 					}
 					// Sync icon with current theme on load
 					(function() {
-						if ((localStorage.getItem("theme") || "dark") === "light") {
+						if ((localStorage.getItem("theme-v2") || "light") === "light") {
 							document.getElementById("theme-icon-moon").style.display = "none";
 							document.getElementById("theme-icon-sun").style.display = "block";
 						}
@@ -179,7 +179,7 @@
 								<span class="step-num">05</span>
 								<div>
 									<h3>Hyperparameter Tuning</h3>
-									<p>GridSearchCV was used to optimise XGBoost parameters — learning rate, max depth, number of estimators, and subsampling — with mean absolute error (MAE) as the target metric.</p>
+									<p>GridSearchCV was used to optimize XGBoost parameters — learning rate, max depth, number of estimators, and subsampling — with mean absolute error (MAE) as the target metric.</p>
 								</div>
 							</div>
 						</div>
@@ -236,7 +236,7 @@
 						</p>
 						<ul class="use-case-list">
 							<li><strong>Trip cost estimation</strong> — know your fare before you ride</li>
-							<li><strong>Route visualisation</strong> — see your path on a live map</li>
+							<li><strong>Route visualization</strong> — see your path on a live map</li>
 							<li><strong>Commute planning</strong> — real-time ETA for regular routes</li>
 							<li><strong>Member conversion</strong> — side-by-side pricing for casual vs. member fares</li>
 						</ul>
