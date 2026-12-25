@@ -3,10 +3,10 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>XGBoost: Predicting Trip Duration Using Machine Learning | Olamilekan Elegbede</title>
-	<meta name="description" content="A bike-share company needed an ETA feature to give riders fare estimates before they set off. This project delivers a gradient-boosted regression model tra" />
-	<meta property="og:title" content="XGBoost: Predicting Trip Duration Using Machine Learning" />
-	<meta property="og:description" content="A bike-share company needed an ETA feature to give riders fare estimates before they set off. This project delivers a gradient-boosted regression model tra" />
+	<title>Predicting Trip Time and Price Using ML - XGBoost | Olamilekan Elegbede</title>
+	<meta name="description" content="A bike-share app that estimates trip time and price before you ride, built on an XGBoost model trained on 3.5 million Chicago trips and deployed with Streamlit." />
+	<meta property="og:title" content="Predicting Trip Time and Price Using ML - XGBoost" />
+	<meta property="og:description" content="A bike-share app that estimates trip time and price before you ride, built on an XGBoost model trained on 3.5 million Chicago trips and deployed with Streamlit." />
 	<meta property="og:type" content="article" />
 	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23614839'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3eee4'%3EOla%3C/text%3E%3C/svg%3E" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,10 +35,10 @@
 		<article>
 			<div class="case">
 				<header class="case-head">
-					<p class="eyebrow">Machine Learning · Predictive Modelling · November 2024 · 6 min read</p>
-					<h1>XGBoost: Predicting Trip Duration Using Machine Learning</h1>
-					<p class="lede">A bike-share company needed an ETA feature to give riders fare estimates before they set off. This project delivers a gradient-boosted regression model trained on over 5 million trips, wrapped in a live Streamlit application.</p>
-					<ul class="chips"><li>Python</li><li>XGBoost</li><li>Streamlit</li><li>Maps API</li><li>OpenAI GPT-4</li><li>Machine Learning</li></ul>
+					<p class="eyebrow">Machine Learning · Predictive Modelling · November 2024, updated December 2026 · 6 min read</p>
+					<h1>Predicting Trip Time and Price Using ML - XGBoost</h1>
+					<p class="lede">A bike-share company needed an ETA feature to give riders fare estimates before they set off. This project delivers a gradient-boosted regression model trained on 3.5 million Chicago trips, packaged as a single pipeline and wrapped in a live Streamlit application.</p>
+					<ul class="chips"><li>Python</li><li>XGBoost</li><li>Streamlit</li><li>scikit-learn</li><li>Maps API</li><li>OpenAI API</li><li>Machine Learning</li></ul>
 					<div class="actions">
 						<a class="btn btn--solid" href="https://bikeshareapp.streamlit.app/" target="_blank" rel="noopener">Live app</a>
 					<a class="btn" href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" rel="noopener">Report</a>
@@ -47,7 +47,7 @@
 				</header>
 			</div>
 
-			<figure class="case-wide case-hero"><img src="../images/data/bike-app.png" alt="XGBoost Bikeshare Price Prediction App" /></figure>
+			<figure class="case-wide case-hero"><img src="../images/data/bike-app.png" alt="Bike-share trip planner showing estimated prices for three bike types beside a route map of Chicago" /></figure>
 
 			<div class="case">
 				<!-- The Problem -->
@@ -70,19 +70,19 @@
 						<p>Three data sources were combined to build a complete picture of each trip:</p>
 						<div class="data-sources">
 							<div class="data-source-card">
-								<span class="data-num">5M+</span>
+								<span class="data-num">5.5M</span>
 								<h3>Historical Trip Records</h3>
-								<p>Two full years of ride data (2020–2021), covering start/end stations, bike type, membership, and trip duration.</p>
+								<p>Twelve months of ride data (December 2020 to November 2021), covering start/end stations, bike type, membership, and trip duration.</p>
 							</div>
 							<div class="data-source-card">
-								<span class="data-num">8,785</span>
+								<span class="data-num">8,784</span>
 								<h3>Hourly Weather Records</h3>
 								<p>Temperature, wind speed, humidity, and weather condition for every hour — merged with trips by timestamp to capture real-world riding conditions.</p>
 							</div>
 							<div class="data-source-card">
-								<span class="data-num">Web Scraped</span>
-								<h3>City Holiday Dates</h3>
-								<p>2021  public holidays, scraped and added as a binary feature to capture anomalous ridership patterns on non-working days.</p>
+								<span class="data-num">Calendar</span>
+								<h3>Public Holidays</h3>
+								<p>Illinois public holidays from the Python <code>holidays</code> library, added as a binary feature to capture unusual ridership on non-working days.</p>
 							</div>
 						</div>
 					</section>
@@ -111,47 +111,62 @@
 								<figcaption>Box plot showing ride duration by member type</figcaption>
 							</figure>
 						</div>
+						<p>The gap holds at every distance, so rider type stayed in the model. Above 0.5 km, casual riders take 20 to 60% longer than members. Under 0.5 km the gap is far wider, which suggests many casual riders are riding around rather than going directly.</p>
+						<div class="table-scroll">
+						<table class="report-table">
+							<thead>
+								<tr><th>Straight-line distance</th><th>Casual (median)</th><th>Member (median)</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Under 0.5 km</td><td>23.0 min</td><td>2.8 min</td></tr>
+								<tr><td>0.5 to 1 km</td><td>7.6 min</td><td>4.7 min</td></tr>
+								<tr><td>1 to 2 km</td><td>10.8 min</td><td>8.1 min</td></tr>
+								<tr><td>2 to 4 km</td><td>17.6 min</td><td>14.3 min</td></tr>
+								<tr><td>4 to 8 km</td><td>29.5 min</td><td>24.5 min</td></tr>
+								<tr><td>Over 8 km</td><td>56.1 min</td><td>38.1 min</td></tr>
+							</tbody>
+						</table>
+						</div>
 					</section>
 
 					<!-- Methodology -->
 					<section class="project-section">
 						<h2>Methodology</h2>
-						<p>For the machine learning model selection, since we are aiming to predict a continuous target variable, we will use the XGBoost Regression Model. This supervised ML algorithm is particularly effective for large datasets, making it well-suited for accurately predicting trip durations based on a variety of features.</p>
+						<p>Since the target is a continuous value (trip duration), I used an XGBoost regression model. It handles large datasets well. I later rebuilt the notebooks as Python modules, so one command prepares the data and another trains, evaluates and saves the model.</p>
 						<div class="tech-steps">
 							<div class="tech-step">
 								<span class="step-num">01</span>
 								<div>
-									<h3>Preprocessing &amp; Feature Selection</h3>
-									<p>High-correlation features were identified and retained. Low-signal columns were dropped. A 500K-record training sample was drawn to keep computation tractable without sacrificing representativeness.</p>
+									<h3>Data Cleaning</h3>
+									<p>Removed rides with missing stations, rides under a minute or over a day, test docks and depots, and trips that started and ended at the same station. This left 4.19 million rides across 829 stations.</p>
 								</div>
 							</div>
 							<div class="tech-step">
 								<span class="step-num">02</span>
 								<div>
-									<h3>Feature Encoding</h3>
-									<p>Categorical variables — bike type, membership tier, and weather condition — were mapped to numerical values. Label encoding was used for ordinal categories; binary flags for conditions like holidays and peak hours.</p>
+									<h3>Feature Engineering</h3>
+									<p>The inputs are station coordinates, straight-line distance, time of day, weekday, month, holidays, hourly weather, bike type and rider type. Station coordinates replaced an alphabetical station ID, whose number order meant nothing.</p>
 								</div>
 							</div>
 							<div class="tech-step">
 								<span class="step-num">03</span>
 								<div>
-									<h3>Distance Feature Engineering</h3>
-									<p>First step was to calculate the geographical distance (km) between two the start and end stations, given their positions (latitude and longitude) as we saw in the EDA, this feature was the most important in determining the duration.</p>
+									<h3>One Pipeline</h3>
+									<p>Distance calculation, one-hot encoding and the model are saved together as a single scikit-learn pipeline, so the app and the training script cannot drift apart.</p>
 								</div>
 							</div>
 							<div class="tech-step">
 								<span class="step-num">04</span>
 								<div>
-									<h3>Outlier Removal</h3>
-									<p>Dropping trips that started and ended at the same docking station. If we were to calculate the distance, it would return a distance of 0 km. But in reality, these are trips where the cyclist likely rode to and from the same station.</p>
-									<p>Additionally, I decided to drop rides running longer than 20 km from each station as these outliers could affect the model performance</p>
+									<h3>Time-Based Split</h3>
+									<p>The model trains on December 2020 to September 2021 and is tested on October and November 2021, so it is scored on rides that happen after the ones it learned from.</p>
 								</div>
 							</div>
 							<div class="tech-step">
 								<span class="step-num">05</span>
 								<div>
-									<h3>Hyperparameter Tuning</h3>
-									<p>GridSearchCV was used to optimize XGBoost parameters — learning rate, max depth, number of estimators, and subsampling — with mean absolute error (MAE) as the target metric.</p>
+									<h3>Choosing the Objective</h3>
+									<p>Squared error and absolute error were compared on September, leaving the test months untouched. Absolute error won, as it is less affected by very long rides. The other XGBoost settings were carried over from the first version.</p>
 								</div>
 							</div>
 						</div>
@@ -160,40 +175,56 @@
 					<!-- Results -->
 					<section class="project-section">
 						<h2>Model Evaluation</h2>
-						<p>After tuning, the model was evaluated. The results represent a strong baseline for a production ETA feature:</p>
+						<p>The model was tested on 692,707 rides from October and November 2021:</p>
 						<div class="metrics-grid">
 							<div class="metric-card">
-								<span class="metric-value">225.93s</span>
+								<span class="metric-value">307s</span>
 								<span class="metric-label">Mean Absolute Error (MAE)</span>
-								<span class="metric-note">~3 min 46 sec off on average</span>
+								<span class="metric-note">~5 min off on average</span>
 							</div>
 							<div class="metric-card">
-								<span class="metric-value">348.92s</span>
-								<span class="metric-label">Root Mean Squared Error (RMSE)</span>
-								<span class="metric-note">Penalises larger misses more heavily</span>
+								<span class="metric-value">90s</span>
+								<span class="metric-label">Median Error</span>
+								<span class="metric-note">Half of estimates are within 1.5 min</span>
 							</div>
 							<div class="metric-card">
-								<span class="metric-value">0.61</span>
-								<span class="metric-label">Explained Variance Score</span>
-								<span class="metric-note">61% of trip duration variance explained</span>
+								<span class="metric-value">16%</span>
+								<span class="metric-label">Lower MAE</span>
+								<span class="metric-note">Than the median time for each station pair</span>
 							</div>
 						</div>
-						<p style="margin-top:1.5rem;">The error distribution reveals some critical insights:</p>
-						<ul class="insights-list">
-							<li><strong>Impact on Short and Long Trips:</strong> The XGBoost model had an MAE of approximately 3 minutes, 75 seconds, which equates to about 27% of the average ride duration from all trips in our data. This suggests that, on average, the model's predictions are off by a few minutes, which can be a larger proportion of total ride time for shorter trips and a relatively minor issue for longer trips. For example, a 3-minute error is more impactful in a 10-minute trip than in a 40-minute one.</li>
-							<li><strong>Effect of Outliers:</strong> The MAE and RMSE show higher variability, likely due to outliers in the dataset, such as longer, unpredictable rides taken by casual users. Casual riders often have more exploratory travel patterns, unlike members who typically follow predictable routes.</li>
-						</ul>
+						<p style="margin-top:1.5rem;">To show what these numbers are worth, the model is compared with three simple estimates on the same rides:</p>
+						<div class="table-scroll">
+						<table class="report-table">
+							<thead>
+								<tr><th>Estimate</th><th>Mean absolute error</th><th>Median error</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Overall median</td><td>567 s</td><td>369 s</td></tr>
+								<tr><td>Distance / typical speed</td><td>399 s</td><td>139 s</td></tr>
+								<tr><td>Station pair median</td><td>367 s</td><td>116 s</td></tr>
+								<tr><td><strong>XGBoost model</strong></td><td><strong>307 s</strong></td><td><strong>90 s</strong></td></tr>
+							</tbody>
+						</table>
+						</div>
 
 						<div class="project-image-row project-image-centered">
 							<figure>
-								<img src="../images/projects/bikefare/residuals.png" alt="Residuals plot" />
-								<figcaption>Residuals plot showing prediction errors</figcaption>
+								<img src="../images/projects/bikefare/feature_importance.png" alt="Feature importance chart with distance first, followed by rider type and bike type" />
+								<figcaption>Feature importance: distance, then rider type, then bike type</figcaption>
+							</figure>
+						</div>
+
+						<div class="project-image-row project-image-centered">
+							<figure>
+								<img src="../images/projects/bikefare/residuals.png" alt="Histogram of test errors in minutes, peaked at zero with a longer tail of under-estimates" />
+								<figcaption>Prediction errors on the test rides</figcaption>
 							</figure>
 						</div>
 
 						<ul class="insights-list">
-							<li><strong>Centering Around Zero:</strong> The residuals are centered around zero, with a roughly bell-shaped curve, which indicates that, on average, the model does not overestimate or underestimate the ride durations. This is a good sign, as it suggests the model is unbiased. </li>
-							<li><strong>Narrow Peak and Tails:</strong> The narrow peak near zero suggests that the majority of the residuals are close to zero, indicating that the model performs well for most predictions, with small errors. However, there are longer tails, especially on the positive side, which means there are some cases where the model either underestimates or overestimates ride duration. These outliers could result from variations in the data that the model does not capture well, such as unusual ride patterns.</li>
+							<li><strong>Most estimates are close:</strong> errors peak sharply around zero, and the typical miss is about a minute and a half.</li>
+							<li><strong>Long rides are the weak point:</strong> the longer tail is rides that took much more time than predicted. They pull R² down to 0.14, and the inputs available before a trip cannot predict them.</li>
 						</ul>
 					</section>
 
@@ -201,16 +232,16 @@
 					<section class="project-section">
 						<h2>The Application</h2>
 						<p>
-							The model was deployed as an interactive Streamlit web app, giving any rider a pre-trip estimate in seconds. Users select start station, end station, membership type, and bike type — and the app returns estimated duration, trip cost, and an optimal route on a live map.
+							The model was deployed as an interactive Streamlit web app, giving any rider a pre-trip estimate in seconds. Users select a start station, an end station and their rider type, and the app returns the estimated duration, arrival time and price for each bike type, with the cheapest and fastest marked, plus a bike route on a map that fits the screen. It uses live Chicago weather and local time, and keeps running if an outside service is unavailable.
 						</p>
 						<p>
-							An OpenAI GPT-4 integration generates a natural-language route description for the selected stations — turning raw coordinates into a readable, human-friendly journey summary. The app supports four practical use cases:
+							An OpenAI (GPT-4o mini) integration writes a short route description from the two station names. The app supports four practical use cases:
 						</p>
 						<ul class="use-case-list">
 							<li><strong>Trip cost estimation</strong> — know your fare before you ride</li>
 							<li><strong>Route visualization</strong> — see your path on a live map</li>
-							<li><strong>Commute planning</strong> — real-time ETA for regular routes</li>
-							<li><strong>Member conversion</strong> — side-by-side pricing for casual vs. member fares</li>
+							<li><strong>Commute planning</strong> — an ETA based on current conditions</li>
+							<li><strong>Member conversion</strong> — switch between casual and member fares for the same trip</li>
 						</ul>
 					</section>
 
@@ -218,10 +249,10 @@
 					<section class="project-section">
 						<h2>Conclusion &amp; Next Steps</h2>
 						<p>
-							XGBoost delivered a strong predictive baseline for trip duration estimation — accurate enough to power a live fare estimation feature, and deployable within a polished user-facing application.
+							XGBoost beat every simple estimate I compared it with, and it powers a live fare estimate in a user-facing application.
 						</p>
 						<p>
-							The primary weakness is prediction accuracy for short trips, where a 3-minute error is proportionally large. Future work would focus on enhanced feature engineering for short-distance rides, or experimenting with outlier-robust models such as neural networks for the casual rider segment specifically.
+							The main limits are casual riders, whose times vary widely (especially on short trips), and a training window of a single year. Prices are estimates from fixed per-minute rates, not official fares. Next, I would add more recent data and test the model across every season.
 						</p>
 					</section>
 
@@ -229,7 +260,7 @@
 
 				<section class="project-cta">
 						<h2>Explore the Project</h2>
-						<p>Try the live application, read the full write-up, or browse the code.</p>
+						<p>Try the live application, read the original write-up, or browse the code. The write-up is from an earlier version, and the model and results have changed since it was written.</p>
 						<div class="actions">
 					<a class="btn btn--solid" href="https://bikeshareapp.streamlit.app/" target="_blank" rel="noopener">Live app</a>
 					<a class="btn" href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" rel="noopener">Report</a>
