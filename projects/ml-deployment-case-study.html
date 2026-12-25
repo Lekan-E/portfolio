@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Modular ML Pipelines, Deployed | Olamilekan Elegbede</title>
+	<meta name="description" content="Four coursework notebooks (House Price Prediction, Loan Eligibility Prediction, Mall Customer Segmentation and Graduate Admission Prediction) rebuilt as modular Python pipelines with logging and error handling, and deployed together in one Streamlit app." />
+	<meta property="og:title" content="Modular ML Pipelines, Deployed" />
+	<meta property="og:description" content="Four coursework notebooks (House Price Prediction, Loan Eligibility Prediction, Mall Customer Segmentation and Graduate Admission Prediction) rebuilt as modular Python pipelines with logging and error handling, and deployed together in one Streamlit app." />
+	<meta property="og:type" content="article" />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23614839'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3eee4'%3EOla%3C/text%3E%3C/svg%3E" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="../assets/css/site.css" />
+	<link rel="stylesheet" href="../assets/css/case-study.css" />
+	<script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme-v2") || "light");</script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="wordmark" href="../index.html" aria-label="Home">Ola</a>
+			<nav class="nav" aria-label="Main">
+				<a href="../index.html#projects">All projects</a>
+				<a href="../index.html#contact">Contact</a>
+				<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+					<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+					<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+				</button>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<article>
+			<div class="case">
+				<header class="case-head">
+					<p class="eyebrow">Machine Learning · Model Deployment · Coursework</p>
+					<h1>Modular ML Pipelines, Deployed</h1>
+					<p class="lede">Four coursework notebooks (House Price Prediction, Loan Eligibility Prediction, Mall Customer Segmentation and Graduate Admission Prediction) rebuilt as modular Python pipelines with logging and error handling, and deployed together in one Streamlit app.</p>
+					<ul class="chips"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>Streamlit</li><li>Model deployment</li></ul>
+					<div class="actions">
+						<a class="btn btn--solid" href="https://ml-coursework-ola.streamlit.app/" target="_blank" rel="noopener">Live app</a>
+						<a class="btn" href="https://github.com/Lekan-E/Machine-Learning-Projects/tree/main/ml-deployment-case-study" target="_blank" rel="noopener">GitHub</a>
+						<a class="btn" href="https://github.com/Lekan-E/Machine-Learning-Projects/blob/main/ml-deployment-case-study/Olamilekan_Elegbede_FinalReport.pdf" target="_blank" rel="noopener">Original report</a>
+					</div>
+					<dl class="facts"><div><dt>Models</dt><dd>Regression, classification, clustering, neural network</dd></div><div><dt>Pipeline</dt><dd>Modular Python with logging and error handling</dd></div><div><dt>Tools</dt><dd>Python, scikit-learn, Pandas, Streamlit</dd></div><div><dt>Evaluation</dt><dd>Classifiers: 5-fold stratified cross-validation vs. baselines</dd></div></dl>
+				</header>
+			</div>
+
+			<figure class="case-wide case-hero"><img src="../images/data/ml-coursework-app.png" alt="Home page of the Streamlit app listing four machine learning projects: house price, loan eligibility, customer segments and applicant profile" /></figure>
+
+			<div class="case">
+				<section class="project-section">
+					<h2>Overview</h2>
+					<p>Notebooks are good for exploring a model and poor for showing that it works. This project takes four machine learning notebooks from coursework and rebuilds each one as a modular Python pipeline: data preparation, feature building, training, prediction and plotting live in separate modules, with logging and error handling throughout. All four are served from one multi-page Streamlit app, so anyone can enter a few values and see what each model predicts.</p>
+					<p>The point was to practise the step after the notebook: structuring code so it can be re-run, deployed and debugged. The models are standard ones, and the engineering around them is the focus.</p>
+				</section>
+
+				<section class="project-section">
+					<h2>The Four Models</h2>
+					<div class="data-sources data-sources--two">
+						<div class="data-source-card"><h3>House Price Prediction</h3><p>A Random Forest model that predicts home sale prices with about $48k mean absolute error</p></div>
+						<div class="data-source-card"><h3>Loan Eligibility Prediction</h3><p>A Random Forest classifier for loan approvals (77.5% cross-validated accuracy)</p></div>
+						<div class="data-source-card"><h3>Mall Customer Segmentation</h3><p>K-Means clustering that groups shoppers into five segments</p></div>
+						<div class="data-source-card"><h3>Graduate Admission Prediction</h3><p>A neural network predicting UCLA Master's admission (92.2% cross-validated accuracy)</p></div>
+					</div>
+					<div class="table-scroll">
+					<table class="report-table">
+						<thead>
+							<tr><th>Project</th><th>Task</th><th>Model</th><th>Result</th></tr>
+						</thead>
+						<tbody>
+							<tr><td>House Price Prediction</td><td>Regression</td><td>Random Forest</td><td>About $48k mean absolute error</td></tr>
+							<tr><td>Loan Eligibility Prediction</td><td>Classification</td><td>Random Forest</td><td>77.5% cross-validated accuracy</td></tr>
+							<tr><td>Mall Customer Segmentation</td><td>Clustering</td><td>K-Means, 5 segments</td><td>Silhouette score 0.41</td></tr>
+							<tr><td>Graduate Admission Prediction</td><td>Classification</td><td>Neural network (MLP)</td><td>92.2% cross-validated accuracy</td></tr>
+						</tbody>
+					</table>
+					</div>
+					<p>The house price project also keeps a linear regression baseline, and the app serves the random forest. Inputs include year built and sold, property type, bedrooms, bathrooms, square footage, lot size, taxes and insurance, plus engineered features such as property age and a recession flag.</p>
+				</section>
+
+				<section class="project-section">
+					<h2>How It Is Built</h2>
+					<div class="tech-steps">
+						<div class="tech-step">
+							<span class="step-num">01</span>
+							<div>
+								<h3>Notebook to modules</h3>
+								<p>Each project has the same layout: <code>src/</code> folders for data, features, models and visualization, a <code>main.py</code> that runs the training pipeline, and a <code>streamlit.py</code> page that serves it. A shared home page lists all four projects.</p>
+							</div>
+						</div>
+						<div class="tech-step">
+							<span class="step-num">02</span>
+							<div>
+								<h3>Preprocessing without leakage</h3>
+								<p>In the supervised projects, imputation and scalers are fit on the training rows only, then applied to the rest. Categorical variables are one-hot encoded, and the admission score is turned into a yes/no target at a 0.8 threshold.</p>
+							</div>
+						</div>
+						<div class="tech-step">
+							<span class="step-num">03</span>
+							<div>
+								<h3>Honest evaluation</h3>
+								<p>The classifiers are scored with 5-fold stratified, shuffled cross-validation (random state 42) and compared with simple baselines, such as always approving a loan, so the numbers have something to be measured against. For clustering, k was chosen by silhouette score across k = 3 to 8.</p>
+							</div>
+						</div>
+						<div class="tech-step">
+							<span class="step-num">04</span>
+							<div>
+								<h3>Logging and error handling</h3>
+								<p>Model loads and predictions are logged to a file. If a model or scaler fails to load, the app shows a clear message and stops. If a prediction fails, the error is logged and the user sees a friendly message instead of a crash.</p>
+							</div>
+						</div>
+						<div class="tech-step">
+							<span class="step-num">05</span>
+							<div>
+								<h3>Deployment</h3>
+								<p>The four projects run as one multi-page Streamlit app with a page per model, so each can be tried with a few inputs.</p>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section class="project-section">
+					<h2>What the Results Show</h2>
+					<ul class="insights-list">
+						<li><strong>Loan eligibility:</strong> the random forest reached 77.5% accuracy (±2.6) and caught 45% of rejected applications. Logistic regression did slightly better at 80.6% (±1.8) and 43%, and always approving scores 68.7% while catching none. Both models still miss more than half of the rejected applications, so this is a learning project, not a lending tool.</li>
+						<li><strong>Graduate admission:</strong> the neural network scored 92.2% (±2.9), against 90.8% (±1.7) for logistic regression and 69.0% for always predicting "no". The network size was chosen using the test set, so these figures may be somewhat optimistic. The model predicts whether the admission chance is 80% or higher, not an actual admission decision.</li>
+						<li><strong>House price:</strong> about $48k mean absolute error. Property tax and insurance are inputs, so error is likely higher when they are unknown.</li>
+						<li><strong>Customer segments:</strong> the silhouette curve peaks cleanly at k = 5, giving five customer segments with a score of 0.41.</li>
+					</ul>
+				</section>
+
+				<section class="project-cta">
+					<h2>Explore the Project</h2>
+					<p>Try each model in the live app, browse the code, or read the original coursework report. The report is from an earlier version, and some models and results have changed since it was written.</p>
+					<div class="actions">
+						<a class="btn btn--solid" href="https://ml-coursework-ola.streamlit.app/" target="_blank" rel="noopener">Live app</a>
+						<a class="btn" href="https://github.com/Lekan-E/Machine-Learning-Projects/tree/main/ml-deployment-case-study" target="_blank" rel="noopener">GitHub</a>
+						<a class="btn" href="https://github.com/Lekan-E/Machine-Learning-Projects/blob/main/ml-deployment-case-study/Olamilekan_Elegbede_FinalReport.pdf" target="_blank" rel="noopener">Original report</a>
+					</div>
+				</section>
+
+				<nav class="next" aria-label="Next project"><a class="link" href="../index.html#projects">← All projects</a><a class="link" href="bikeshare-customer-insights.html">Next: Customer Insights for a Bike-Share Company →</a></nav>
+			</div>
+		</article>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap"><span>© 2026 Olamilekan Elegbede</span><a class="link" href="../index.html">Back to portfolio</a></div>
+	</footer>
+	<script src="../assets/js/site.js"></script>
+</body>
+</html>

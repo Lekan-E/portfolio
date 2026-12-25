@@ -66,3 +66,6 @@
 .use-case-list { margin-top: 1rem; }
 .use-case-list li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
 @media (max-width: 640px) { .tech-step { grid-template-columns: 2.2rem 1fr; } }
+
+.data-sources--two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 640px) { .data-sources--two { grid-template-columns: 1fr; } }
