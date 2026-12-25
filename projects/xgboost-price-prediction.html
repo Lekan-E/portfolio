@@ -1,84 +1,56 @@
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-	<title>XGBoost Price Prediction | Olamilekan E</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="../assets/css/main.css" />
-	<link rel="stylesheet" href="../assets/css/project.css" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>XGBoost: Predicting Trip Duration Using Machine Learning | Olamilekan Elegbede</title>
+	<meta name="description" content="A bike-share company needed an ETA feature to give riders fare estimates before they set off. This project delivers a gradient-boosted regression model tra" />
+	<meta property="og:title" content="XGBoost: Predicting Trip Duration Using Machine Learning" />
+	<meta property="og:description" content="A bike-share company needed an ETA feature to give riders fare estimates before they set off. This project delivers a gradient-boosted regression model tra" />
+	<meta property="og:type" content="article" />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23614839'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' font-weight='700' text-anchor='middle' fill='%23f3eee4'%3EOla%3C/text%3E%3C/svg%3E" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@400;700&display=swap" />
+	<link rel="stylesheet" href="../assets/css/site.css" />
+	<link rel="stylesheet" href="../assets/css/case-study.css" />
+	<script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme-v2") || "light");</script>
 </head>
-<body class="is-preload">
+<body>
+	<header class="site-header">
+		<div class="wrap">
+			<a class="wordmark" href="../index.html" aria-label="Home">Ola</a>
+			<nav class="nav" aria-label="Main">
+				<a href="../index.html#projects">All projects</a>
+				<a href="../index.html#contact">Contact</a>
+				<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+					<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+					<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+				</button>
+			</nav>
+		</div>
+	</header>
 
-	<script>
-		document.body.setAttribute("data-theme", localStorage.getItem("theme-v2") || "light");
-	</script>
-
-	<div id="wrapper">
-		<div id="main">
-			<div class="inner">
-
-				<!-- Top Nav -->
-				<nav class="project-nav">
-					<a href="../index.html#projects" class="back-link">
-						<span class="back-arrow">&#8592;</span> Back to Portfolio
-					</a>
-					<span class="project-nav-logo"><strong style="color:var(--accent-color)">Ola</strong></span>
-					<button id="theme-toggle" title="Toggle light/dark mode" onclick="toggleTheme()">
-						<svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-						<svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-					</button>
-				</nav>
-				<script>
-					function toggleTheme() {
-						const isDark = document.body.getAttribute("data-theme") === "dark";
-						document.body.setAttribute("data-theme", isDark ? "light" : "dark");
-						localStorage.setItem("theme-v2", isDark ? "light" : "dark");
-						document.getElementById("theme-icon-moon").style.display = isDark ? "none" : "block";
-						document.getElementById("theme-icon-sun").style.display = isDark ? "block" : "none";
-					}
-					// Sync icon with current theme on load
-					(function() {
-						if ((localStorage.getItem("theme-v2") || "light") === "light") {
-							document.getElementById("theme-icon-moon").style.display = "none";
-							document.getElementById("theme-icon-sun").style.display = "block";
-						}
-					})();
-				</script>
-
-				<!-- Article Header -->
-				<header class="project-header">
-					<div class="project-meta">
-						<span class="project-category">Machine Learning &nbsp;·&nbsp; Predictive Modelling</span>
-						<span class="project-date">November 2024 &nbsp;·&nbsp; 6 min read</span>
-					</div>
-					<h1 class="project-title">XGBoost: Predicting Trip Duration Using Machine Learning</h1>
-					<p class="project-subtitle">
-						A bike-share company needed an ETA feature to give riders fare estimates before they set off. This project delivers a gradient-boosted regression model trained on over 5 million trips, wrapped in a live Streamlit application.
-					</p>
-					<div class="project-tags">
-						<span class="tag">Python</span>
-						<span class="tag">XGBoost</span>
-						<span class="tag">Streamlit</span>
-						<span class="tag">Maps API</span>
-						<span class="tag">OpenAI GPT-4</span>
-						<span class="tag">Machine Learning</span>
-					</div>
-					<div class="project-actions">
-						<a href="https://bikeshareapp.streamlit.app/" target="_blank" class="button primary">Launch App</a>
-						<a href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" class="button">Read on Medium</a>
-						<a href="https://github.com/Lekan-E/Predicting-Trip-Duration-using-XGBoost" target="_blank" class="button">GitHub</a>
+	<main>
+		<article>
+			<div class="case">
+				<header class="case-head">
+					<p class="eyebrow">Machine Learning · Predictive Modelling · November 2024 · 6 min read</p>
+					<h1>XGBoost: Predicting Trip Duration Using Machine Learning</h1>
+					<p class="lede">A bike-share company needed an ETA feature to give riders fare estimates before they set off. This project delivers a gradient-boosted regression model trained on over 5 million trips, wrapped in a live Streamlit application.</p>
+					<ul class="chips"><li>Python</li><li>XGBoost</li><li>Streamlit</li><li>Maps API</li><li>OpenAI GPT-4</li><li>Machine Learning</li></ul>
+					<div class="actions">
+						<a class="btn btn--solid" href="https://bikeshareapp.streamlit.app/" target="_blank" rel="noopener">Live app</a>
+					<a class="btn" href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" rel="noopener">Report</a>
+					<a class="btn" href="https://github.com/Lekan-E/Predicting-Trip-Duration-using-XGBoost" target="_blank" rel="noopener">GitHub</a>
 					</div>
 				</header>
+			</div>
 
-				<!-- Hero Image -->
-				<div class="project-hero">
-					<img src="../images/data/bike-app.png" alt="XGBoost Bikeshare Price Prediction App" />
-				</div>
+			<figure class="case-wide case-hero"><img src="../images/data/bike-app.png" alt="XGBoost Bikeshare Price Prediction App" /></figure>
 
-				<!-- Article Body -->
-				<div class="project-body">
-
-					<!-- The Problem -->
+			<div class="case">
+				<!-- The Problem -->
 					<section class="project-section">
 						<h2>The Problem</h2>
 						<p>
@@ -171,7 +143,7 @@
 								<span class="step-num">04</span>
 								<div>
 									<h3>Outlier Removal</h3>
-									<p>Dropping trips that started and ended at the same docking station. If we were to calculate the distance, it would return a distance of 0 km. But in reality, these are trips where the cyclist likely rode to and from the same station.
+									<p>Dropping trips that started and ended at the same docking station. If we were to calculate the distance, it would return a distance of 0 km. But in reality, these are trips where the cyclist likely rode to and from the same station.</p>
 									<p>Additionally, I decided to drop rides running longer than 20 km from each station as these outliers could affect the model performance</p>
 								</div>
 							</div>
@@ -254,21 +226,24 @@
 					</section>
 
 					<!-- Footer CTA -->
-					<section class="project-cta">
+
+				<section class="project-cta">
 						<h2>Explore the Project</h2>
 						<p>Try the live application, read the full write-up, or browse the code.</p>
-						<div class="project-actions">
-							<a href="https://bikeshareapp.streamlit.app/" target="_blank" class="button primary">Launch App</a>
-							<a href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" class="button">Read on Medium</a>
-							<a href="https://github.com/Lekan-E/Predicting-Trip-Duration-using-XGBoost" target="_blank" class="button">GitHub</a>
-						</div>
+						<div class="actions">
+					<a class="btn btn--solid" href="https://bikeshareapp.streamlit.app/" target="_blank" rel="noopener">Live app</a>
+					<a class="btn" href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" rel="noopener">Report</a>
+					<a class="btn" href="https://github.com/Lekan-E/Predicting-Trip-Duration-using-XGBoost" target="_blank" rel="noopener">GitHub</a>
+				</div>
 					</section>
+			<nav class="next" aria-label="Next project"><a class="link" href="../index.html#projects">← All projects</a><a class="link" href="ottawa-safety-clustering.html">Next: Mapping Ottawa Neighbourhoods into Six Distinct Safety Profiles →</a></nav>
+			</div>
+		</article>
+	</main>
 
-				</div><!-- /.project-body -->
-
-			</div><!-- /.inner -->
-		</div><!-- /#main -->
-	</div><!-- /#wrapper -->
-
+	<footer class="site-footer">
+		<div class="wrap"><span>© 2026 Olamilekan Elegbede</span><a class="link" href="../index.html">Back to portfolio</a></div>
+	</footer>
+	<script src="../assets/js/site.js"></script>
 </body>
 </html>
