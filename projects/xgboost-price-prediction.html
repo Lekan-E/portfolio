@@ -35,14 +35,14 @@
 		<article>
 			<div class="case">
 				<header class="case-head">
-					<p class="eyebrow">Machine Learning · Predictive Modelling · November 2024, updated December 2026 · 6 min read</p>
+					<p class="eyebrow">Machine Learning · Predictive Modelling · November 2024, updated December 2026 · 7 min read</p>
 					<h1>Predicting Trip Time and Price Using ML - XGBoost</h1>
-					<p class="lede">A bike-share company needed an ETA feature to give riders fare estimates before they set off. This project delivers a gradient-boosted regression model trained on 3.5 million Chicago trips, packaged as a single pipeline and wrapped in a live Streamlit application.</p>
-					<ul class="chips"><li>Python</li><li>XGBoost</li><li>Streamlit</li><li>scikit-learn</li><li>Maps API</li><li>OpenAI API</li><li>Machine Learning</li></ul>
+					<p class="lede">How long will this ride take, and what will it cost? I trained an XGBoost model on 3.5 million public Divvy trips from Chicago to answer both, and put it in a live Streamlit app. The same work also shows why those quotes should not be used to forecast revenue.</p>
+					<ul class="chips"><li>Python</li><li>XGBoost</li><li>Streamlit</li><li>scikit-learn</li><li>GraphHopper API</li><li>Machine Learning</li></ul>
 					<div class="actions">
 						<a class="btn btn--solid" href="https://bikeshareapp.streamlit.app/" target="_blank" rel="noopener">Live app</a>
 					<a class="btn" href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" rel="noopener">Report</a>
-					<a class="btn" href="https://github.com/Lekan-E/Predicting-Trip-Duration-using-XGBoost" target="_blank" rel="noopener">GitHub</a>
+					<a class="btn" href="https://github.com/Lekan-E/Machine-Learning-Projects/tree/main/bikeshare-project" target="_blank" rel="noopener">GitHub</a>
 					</div>
 				</header>
 			</div>
@@ -54,13 +54,13 @@
 					<section class="project-section">
 						<h2>The Problem</h2>
 						<p>
-							The CEO of a bike-share company is looking to enhance customer experience by introducing a feature that provides users with an estimated trip duration (ETA) when travelling between stations.
+							Before unlocking a shared bike, a rider usually wants to know two things: how long the trip will take and what it will cost. This project answers both for Divvy, Chicago's bike-share system, using its public trip data.
 						</p>
 						<p>
-							Beyond user experience, the feature unlocks real business value: accurate ETAs enable fare estimation, improve revenue tracking, and give riders clear cost expectations before they tap to ride. The challenge was building a model accurate enough to be trusted at scale, across varying weather conditions, station distances, membership types, and bike categories.
+							It also asks a business question: could those estimates be added up to forecast trip revenue?
 						</p>
 						<p>
-							The model's predictions will be integrated into a user-friendly Streamlit application, allowing riders to input their trip details and receive an estimated duration and fare before they start their ride. This project not only demonstrates the power of machine learning in solving real-world problems but also provides a practical tool that enhances the overall user experience for bike-share customers.
+							<em>This is an independent portfolio project. It is not affiliated with or commissioned by Divvy.</em>
 						</p>
 					</section>
 
@@ -90,28 +90,16 @@
 					<!-- EDA -->
 					<section class="project-section">
 						<h2>Data Exploration (EDA)</h2>
-						<P>
-							During EDA, we analyzed factors influencing ride durations, such as time of day, day of the week, and month. Weather data provided insights into how temperature, humidity, and wind speed impacted trip times. Below is a simple correlation matrix between our features — 1 being the highest correlation.
-						</P>
+						<p>Rides by start hour show two different kinds of rider. Members peak around 8 am and 5 pm and ride for about 10 minutes all day, which looks like commuting. Casual riders take longer rides, especially around midday, and make up 43% of all rides.</p>
 
 						<div class="project-image-row project-image-centered">
 							<figure>
-								<img src="../images/projects/bikefare/correlation.png" alt="Ride volume and trends" />
-								<figcaption>Correlation Matrix</figcaption>
+								<img src="../images/projects/bikefare/riding_patterns.png" alt="Rides and median ride time by start hour, for members and casual riders" />
+								<figcaption>Rides and median ride time by start hour</figcaption>
 							</figure>
 						</div>
-						<p>
-							Correlation analysis pointed to one dominant predictor: <strong>geographical distance between stations</strong>. The further apart the start and end points, the longer the ride. Weather, time of day, and bike type added signal on top, but distance was the foundation.
-						</p>
 
-						<p>Taking a deeper look at the ride duration by member type, casual riders were observed to have longer trip durations, likely due to leisure or tourism activities, whereas members tended to use the service for commuting. These distinctions will aid in the model’s predictions.</p>
-						<div class="project-image-row project-image-centered">
-							<figure>
-								<img src="../images/projects/bikefare/memberdistribution.png" alt="Ride volume and trends" />
-								<figcaption>Box plot showing ride duration by member type</figcaption>
-							</figure>
-						</div>
-						<p>The gap holds at every distance, so rider type stayed in the model. Above 0.5 km, casual riders take 20 to 60% longer than members. Under 0.5 km the gap is far wider, which suggests many casual riders are riding around rather than going directly.</p>
+						<p>The gap between the two holds at every distance, so rider type stayed in the model. Above 0.5 km, casual riders take 20 to 60% longer than members. Under 0.5 km the gap is far wider, which suggests many casual riders are riding around rather than going directly.</p>
 						<div class="table-scroll">
 						<table class="report-table">
 							<thead>
@@ -122,7 +110,7 @@
 								<tr><td>0.5 to 1 km</td><td>7.6 min</td><td>4.7 min</td></tr>
 								<tr><td>1 to 2 km</td><td>10.8 min</td><td>8.1 min</td></tr>
 								<tr><td>2 to 4 km</td><td>17.6 min</td><td>14.3 min</td></tr>
-								<tr><td>4 to 8 km</td><td>29.5 min</td><td>24.5 min</td></tr>
+								<tr><td>4 to 8 km</td><td>29.5 min</td><td>24.4 min</td></tr>
 								<tr><td>Over 8 km</td><td>56.1 min</td><td>38.1 min</td></tr>
 							</tbody>
 						</table>
@@ -228,32 +216,74 @@
 						</ul>
 					</section>
 
+					<!-- Fares and revenue -->
+					<section class="project-section">
+						<h2>From Ride Time to Fare and Revenue</h2>
+						<p>The fare is the predicted time multiplied by a per-minute rate, plus an unlock fee for casual riders. The rates are illustrative: they were based on Bike Share Toronto's pricing when I built the project, and are not Divvy's official fares.</p>
+						<p>The typical fare quote is off by $0.28, the average by $1.24, and 81% are within $1. The average hides a wide gap between groups:</p>
+						<div class="table-scroll">
+						<table class="report-table">
+							<thead>
+								<tr><th>Group</th><th>Average time error</th><th>Average fare error</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Members</td><td>168 s</td><td>$0.48</td></tr>
+								<tr><td>Casual riders</td><td>573 s</td><td>$2.71</td></tr>
+								<tr><td>Electric bikes</td><td>219 s</td><td>$1.02</td></tr>
+								<tr><td>Classic bikes</td><td>289 s</td><td>$0.90</td></tr>
+								<tr><td>Docked bikes</td><td>1,365 s</td><td>$9.10</td></tr>
+							</tbody>
+						</table>
+						</div>
+						<p>On the test months the quotes add up to $2.17 million, while the same rates applied to actual ride times give $2.67 million. The model estimates a typical ride, which suits a quote to a rider. Revenue depends on the average, which long rides pull well above the typical. <strong>So the estimates should not be summed to forecast revenue</strong>; that needs a separate model that predicts the average.</p>
+					</section>
+
 					<!-- App -->
 					<section class="project-section">
 						<h2>The Application</h2>
 						<p>
-							The model was deployed as an interactive Streamlit web app, giving any rider a pre-trip estimate in seconds. Users select a start station, an end station and their rider type, and the app returns the estimated duration, arrival time and price for each bike type, with the cheapest and fastest marked, plus a bike route on a map that fits the screen. It uses live Chicago weather and local time, and keeps running if an outside service is unavailable.
+							In the Streamlit app, riders pick a start station, an end station and their rider type. It returns the estimated duration, arrival time and price for each bike type, with the cheapest and fastest marked, and draws the bike route on a map with turn-by-turn directions from GraphHopper. It uses live Chicago weather and local time, and keeps running if an outside service is unavailable.
 						</p>
 						<p>
-							An OpenAI (GPT-4o mini) integration writes a short route description from the two station names. The app supports four practical use cases:
+							My first version had a language model describe the route from the two station names. It invented details, so I replaced it with directions from the routing service.
 						</p>
 						<ul class="use-case-list">
-							<li><strong>Trip cost estimation</strong> — know your fare before you ride</li>
-							<li><strong>Route visualization</strong> — see your path on a live map</li>
+							<li><strong>Trip budgeting</strong> — see the estimated fare before you ride</li>
+							<li><strong>Directions</strong> — follow the route turn by turn</li>
 							<li><strong>Commute planning</strong> — an ETA based on current conditions</li>
-							<li><strong>Member conversion</strong> — switch between casual and member fares for the same trip</li>
+							<li><strong>Member conversion</strong> — compare casual and member fares for the same trip</li>
 						</ul>
+					</section>
+
+					<!-- First version -->
+					<section class="project-section">
+						<h2>What I Changed From My First Version</h2>
+						<p>My first version reported an average error of 245 seconds. That looks better than 307, but it was not a fair test.</p>
+						<div class="table-scroll">
+						<table class="report-table">
+							<thead>
+								<tr><th>First version</th><th>Now</th><th>Why it matters</th></tr>
+							</thead>
+							<tbody>
+								<tr><td>Random train and test split</td><td>Split by date</td><td>The model can no longer learn from the days it is tested on</td></tr>
+								<tr><td>Long rides removed before testing</td><td>Only recording errors removed</td><td>It is tested on the hard rides too</td></tr>
+								<tr><td>No baseline</td><td>Three baselines</td><td>Shows what the model actually adds</td></tr>
+								<tr><td>Stations as ID numbers</td><td>Latitude and longitude</td><td>ID numbers carry no geography</td></tr>
+								<tr><td>Preparation and model separate</td><td>One saved pipeline</td><td>Training and the app prepare data the same way</td></tr>
+							</tbody>
+						</table>
+						</div>
 					</section>
 
 					<!-- Conclusion -->
 					<section class="project-section">
-						<h2>Conclusion &amp; Next Steps</h2>
-						<p>
-							XGBoost beat every simple estimate I compared it with, and it powers a live fare estimate in a user-facing application.
-						</p>
-						<p>
-							The main limits are casual riders, whose times vary widely (especially on short trips), and a training window of a single year. Prices are estimates from fixed per-minute rates, not official fares. Next, I would add more recent data and test the model across every season.
-						</p>
+						<h2>Limitations &amp; Next Steps</h2>
+						<ul class="insights-list">
+							<li><strong>One year of data:</strong> the test months never appear in training, and habits may have changed since 2021.</li>
+							<li><strong>Long and leisure rides:</strong> they are hard to predict, so showing a range instead of one number would be more honest.</li>
+							<li><strong>Revenue:</strong> forecasting it needs its own model of the average ride time.</li>
+							<li><strong>Distance:</strong> it is a straight line. Using the length of the bike route is a likely improvement.</li>
+						</ul>
 					</section>
 
 					<!-- Footer CTA -->
@@ -264,7 +294,7 @@
 						<div class="actions">
 					<a class="btn btn--solid" href="https://bikeshareapp.streamlit.app/" target="_blank" rel="noopener">Live app</a>
 					<a class="btn" href="https://medium.com/@lekanelegbede414/xgboost-predicting-trip-duration-using-machine-learning-3510b5bc7ae2" target="_blank" rel="noopener">Report</a>
-					<a class="btn" href="https://github.com/Lekan-E/Predicting-Trip-Duration-using-XGBoost" target="_blank" rel="noopener">GitHub</a>
+					<a class="btn" href="https://github.com/Lekan-E/Machine-Learning-Projects/tree/main/bikeshare-project" target="_blank" rel="noopener">GitHub</a>
 				</div>
 					</section>
 			<nav class="next" aria-label="Next project"><a class="link" href="../index.html#projects">← All projects</a><a class="link" href="ottawa-safety-clustering.html">Next: Mapping Ottawa Neighbourhoods into Six Distinct Safety Profiles →</a></nav>
